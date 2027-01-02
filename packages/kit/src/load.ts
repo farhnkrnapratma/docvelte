@@ -4,7 +4,7 @@
 
 import { readFileSync, realpathSync } from 'node:fs';
 import { join, posix, sep } from 'node:path';
-import { prepareMarkdownPage } from '@mdrs/core';
+import { prepareMarkdownPage } from '@mdrs/mdrs';
 import { checkoutSource, localSource, type Checkout } from './checkout.ts';
 import { type DocsSource, type ResolvedSource, resolveSource } from './config.ts';
 import { type Git, git as runGit } from './git.ts';

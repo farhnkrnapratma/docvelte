@@ -1,6 +1,6 @@
 # @docvelte/docvelte/dom
 
-Browser enhancements for HTML rendered by [`@mdrs/core`](https://github.com/farhnkrnapratma/mdrs). [Rendering MDRS](../02-guides/01-rendering-mdrs.md) shows how the pieces fit together.
+Browser enhancements for HTML rendered by [`@mdrs/mdrs`](https://github.com/farhnkrnapratma/mdrs). [Rendering MDRS](../02-guides/01-rendering-mdrs.md) shows how the pieces fit together.
 
 | Import path | Contents |
 | --- | --- |
@@ -13,7 +13,7 @@ Browser enhancements for HTML rendered by [`@mdrs/core`](https://github.com/farh
 
 | Prop | Type | Default | |
 | --- | --- | --- | --- |
-| `html` | `string` | | Required. HTML from `@mdrs/core`; inserted without further sanitizing |
+| `html` | `string` | | Required. HTML from `@mdrs/mdrs`; inserted without further sanitizing |
 | `as` | `'div' \| 'span'` | `'div'` | Wrapper element |
 
 Other attributes go on the wrapper.

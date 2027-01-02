@@ -12,7 +12,7 @@ import { createCodeScrollbar } from './codeScrollbar';
 import { shortcut, type ShortcutParams } from '../ui/utils/shortcut.svelte.ts';
 import { focusScope } from '../ui/utils/focusScope.ts';
 import { argKey } from '../ui/shortcuts.ts';
-import { mdrsLanguage } from '@mdrs/core/highlight';
+import { mdrsLanguage } from '@mdrs/mdrs/highlight';
 import { mermaidLanguage } from './mermaidHighlight';
 
 hljs.registerLanguage('mdrs', mdrsLanguage);

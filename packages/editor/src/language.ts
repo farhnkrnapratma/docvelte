@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-import { analyze, complete, documentSymbols, hover } from '@mdrs/core/language';
+import { analyze, complete, documentSymbols, hover } from '@mdrs/mdrs/language';
 import { languageState } from './languageState.svelte';
 import { offsetAt, type CursorPosition } from './textEdits';
 

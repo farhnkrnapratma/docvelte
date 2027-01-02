@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-import { load, type WasmSource } from '@mdrs/core/language';
+import { load, type WasmSource } from '@mdrs/mdrs/language';
 
 export const languageState = $state({ ready: false });
 

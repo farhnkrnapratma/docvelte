@@ -10,13 +10,13 @@ flowchart TB
     kit --> ui
     editor["@docvelte/editor<br/>MDRS and code editors"] --> ui
     dom --> ui["@docvelte/docvelte/ui<br/>tokens, themes, components"]
-    dom --> core["@mdrs/core<br/>renders MDRS"]
+    dom --> core["@mdrs/mdrs<br/>renders MDRS"]
     editor --> core
     kit --> core
 ```
 
 - **The ui part, `@docvelte/docvelte/ui`,** knows nothing about MDRS or SvelteKit. It is a design system: fonts, color schemes, stores and components that work in any Svelte 5 app. A lint rule stops it from importing either, so it stays usable on its own.
-- **`@docvelte/docvelte/dom`** and **`@docvelte/editor`** add MDRS: enhancing rendered HTML in the browser, and editing MDRS with diagnostics and a preview. Rendering itself belongs to `@mdrs/core`, which lives in the [MDRS repository](https://github.com/farhnkrnapratma/mdrs).
+- **`@docvelte/docvelte/dom`** and **`@docvelte/editor`** add MDRS: enhancing rendered HTML in the browser, and editing MDRS with diagnostics and a preview. Rendering itself belongs to `@mdrs/mdrs`, which lives in the [MDRS repository](https://github.com/farhnkrnapratma/mdrs).
 - **docvelte** is a SvelteKit app inside a package, built on `@docvelte/docvelte`. The `docvelte` command gives it your config and pages, and Vite builds it into your `dist/`. It does not use the editor.
 
 Each layer only uses the ones below it, so an app that wants the look without MDRS imports `@docvelte/docvelte/ui` alone; the dom part stays out of its bundle.
@@ -50,7 +50,7 @@ Both `lock` commands load and check every page without building the site, so the
 
 ## Rendering: once at build time, enhanced in the browser
 
-A docs site renders each page's MDRS to HTML during the build, with `@mdrs/core`. The reader's browser receives finished, sanitized HTML, so pages work without JavaScript and search engines see the full text.
+A docs site renders each page's MDRS to HTML during the build, with `@mdrs/mdrs`. The reader's browser receives finished, sanitized HTML, so pages work without JavaScript and search engines see the full text.
 
 `@docvelte/docvelte/dom` then enhances that HTML in the browser: code highlighting and buttons, tabs, charts and Mermaid diagrams. These need the page to be interactive or to know the reader's color scheme, so they cannot be done at build time.
 

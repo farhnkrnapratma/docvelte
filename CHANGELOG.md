@@ -4,7 +4,7 @@ All notable changes are listed here, newest first. The format follows [Keep a Ch
 
 ## [Unreleased]
 
-## [0.1.0-alpha.20270104.1] - 2027-01-04
+## [0.1.0-alpha.20270102.1] - 2027-01-02
 
 The first release of docvelte: the packages behind the pelers, up2down and MDRS documentation sites, and a generator that builds a static docs site from the `docs/` folder of Git repositories. The packages ship Svelte 5 and TypeScript source for SvelteKit or Vite projects.
 
@@ -16,5 +16,5 @@ The first release of docvelte: the packages behind the pelers, up2down and MDRS 
 - `docvelte`, the docs site generator: `docvelte dev`, `build` and `preview` build a three-column site (navigation, article, table of contents) from `docs.config.ts`, with pages pinned to commits in `docs.lock.json` (`docvelte lock --update`). A build stops on a broken link, a link to a missing heading, a missing asset or a page without a title. It is not published to npm yet.
 - Documentation for installing the packages, rendering MDRS, the editor, playgrounds, theming, accessibility, the site config and command line, and deploying a site from any CI.
 
-[Unreleased]: https://github.com/farhnkrnapratma/docvelte/compare/v0.1.0-alpha.20270104.1...develop
-[0.1.0-alpha.20270104.1]: https://github.com/farhnkrnapratma/docvelte/releases/tag/v0.1.0-alpha.20270104.1
+[Unreleased]: https://github.com/farhnkrnapratma/docvelte/compare/v0.1.0-alpha.20270102.1...develop
+[0.1.0-alpha.20270102.1]: https://github.com/farhnkrnapratma/docvelte/releases/tag/v0.1.0-alpha.20270102.1

@@ -1,6 +1,6 @@
 {
     "name": "@docvelte/kit",
-    "version": "0.1.0-alpha.20270104.1",
+    "version": "0.1.0-alpha.20270102.1",
     "description": "Build documentation sites from MDRS and Markdown docs kept in product repositories",
     "license": "MIT OR Apache-2.0",
     "repository": {
@@ -18,7 +18,7 @@
     },
     "dependencies": {
         "@docvelte/docvelte": "workspace:^",
-        "@mdrs/core": "^0.1.0-alpha.1",
+        "@mdrs/mdrs": "^0.1.0-alpha.20270102.1",
         "@sveltejs/adapter-static": "^4.0.2",
         "@sveltejs/kit": "^3.6.0",
         "@sveltejs/vite-plugin-svelte": "^7.4.0",

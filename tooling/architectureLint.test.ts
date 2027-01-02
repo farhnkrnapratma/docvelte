@@ -29,7 +29,7 @@ describe('the architecture boundary inside @docvelte/docvelte', () => {
         "import { value } from '../dom/codeBlocks.ts';",
         "import { value } from '@docvelte/docvelte/dom';",
         "import { value } from '@docvelte/docvelte';",
-        "import { value } from '@mdrs/core';",
+        "import { value } from '@mdrs/mdrs';",
         "import { value } from '$app/state';"
     ])('the ui part rejects %s', source => {
         const { code, output } = lint('ui', source);

@@ -1,11 +1,11 @@
 # Render MDRS
 
-This guide turns MDRS into a finished page: `@mdrs/core` renders it to sanitized HTML, and `@docvelte/docvelte/dom` enhances that HTML in the browser with code highlighting, copy buttons, tabs, charts and Mermaid diagrams. Use it when you show MDRS anywhere in a Svelte app.
+This guide turns MDRS into a finished page: `@mdrs/mdrs` renders it to sanitized HTML, and `@docvelte/docvelte/dom` enhances that HTML in the browser with code highlighting, copy buttons, tabs, charts and Mermaid diagrams. Use it when you show MDRS anywhere in a Svelte app.
 
 ## Prerequisites
 
 - A SvelteKit or Vite app with the docvelte styles, as in [Install the packages](../01-getting-started/01-install.md).
-- `@mdrs/core` and `@docvelte/docvelte/dom` installed.
+- `@mdrs/mdrs` and `@docvelte/docvelte/dom` installed.
 
 ## 1. Render to HTML
 
@@ -13,15 +13,15 @@ Rendering takes MDRS text and returns the HTML and the list of headings. Pick wh
 
 | Render | When | Import |
 | --- | --- | --- |
-| At build time, on the server | The source is known before the build: docs, blog posts | `@mdrs/core` |
-| In the browser | The reader types or loads the source: editors, playgrounds | `@mdrs/core/lazy` |
+| At build time, on the server | The source is known before the build: docs, blog posts | `@mdrs/mdrs` |
+| In the browser | The reader types or loads the source: editors, playgrounds | `@mdrs/mdrs/lazy` |
 
 ### At build time
 
 In a SvelteKit server load function, the renderer runs during the build and the page ships finished HTML:
 
 ```ts
-import { prepareMarkdownPage } from '@mdrs/core';
+import { prepareMarkdownPage } from '@mdrs/mdrs';
 import source from './guide.mdrs?raw';
 
 export function load() {
@@ -38,7 +38,7 @@ For this source:
 Run this once:
 
 ```sh
-bun add @mdrs/core
+bun add @mdrs/mdrs
 ```
 
 ## Next steps
@@ -53,7 +53,7 @@ Read the guide.
 ```html
 <h1 id="mdrs-install">Install</h1>
 <p>Run this once:</p>
-<pre><code class="language-sh">bun add @mdrs/core
+<pre><code class="language-sh">bun add @mdrs/mdrs
 </code></pre>
 <h2 id="mdrs-next-steps">Next steps</h2>
 <div class="mdrs-alert mdrs-alert--note">
@@ -77,10 +77,10 @@ Heading ids start with `mdrs-`, so they never clash with ids on the rest of your
 
 ### In the browser
 
-`@mdrs/core/lazy` downloads the WebAssembly renderer the first time you call `load()`, so it costs nothing until a reader needs it:
+`@mdrs/mdrs/lazy` downloads the WebAssembly renderer the first time you call `load()`, so it costs nothing until a reader needs it:
 
 ```ts
-import { load, prepareMarkdownPage } from '@mdrs/core/lazy';
+import { load, prepareMarkdownPage } from '@mdrs/mdrs/lazy';
 
 export async function render(source: string) {
     await load();
@@ -123,7 +123,7 @@ Put the HTML in the page with `MdrsHtml`, then call the enhancers on the element
 </article>
 ```
 
-- `MdrsHtml` inserts the HTML as it is. Only pass it output from `@mdrs/core`, which sanitizes it; never HTML from another source.
+- `MdrsHtml` inserts the HTML as it is. Only pass it output from `@mdrs/mdrs`, which sanitizes it; never HTML from another source.
 - The effect reads `html`, so it runs again when the content changes.
 - It returns the cleanup from `enhanceHeadingAnchors`, so old listeners are removed before new ones are added.
 
@@ -187,7 +187,7 @@ sveltekit({
 });
 ```
 
-`'wasm-unsafe-eval'` lets the page run WebAssembly, which `@mdrs/core/lazy`, pelers and the editor's MDRS features need. It does not allow `eval` of JavaScript. `mode: 'hash'` makes SvelteKit add a hash for each inline script it writes, so no inline script needs `'unsafe-inline'`.
+`'wasm-unsafe-eval'` lets the page run WebAssembly, which `@mdrs/mdrs/lazy`, pelers and the editor's MDRS features need. It does not allow `eval` of JavaScript. `mode: 'hash'` makes SvelteKit add a hash for each inline script it writes, so no inline script needs `'unsafe-inline'`.
 
 ## Troubleshooting
 

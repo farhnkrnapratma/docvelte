@@ -79,12 +79,12 @@ function mermaidTheme(scheme: ColorScheme) {
     };
 }
 
-type Pelers = typeof import('@farhnkrnapratma/pelers/lazy');
+type Pelers = typeof import('@pelers/pelers/lazy');
 
 let pelersModule: Promise<Pelers> | null = null;
 
 export function loadPelers(): Promise<Pelers> {
-    pelersModule ??= import('@farhnkrnapratma/pelers/lazy');
+    pelersModule ??= import('@pelers/pelers/lazy');
     return pelersModule;
 }
 

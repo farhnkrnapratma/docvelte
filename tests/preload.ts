@@ -198,5 +198,5 @@ Bun.plugin({
 
 const { loadLanguage } = await import('../packages/editor/src/languageState.svelte.ts');
 await loadLanguage(
-    await Bun.file(Bun.fileURLToPath(import.meta.resolve('@mdrs/core/language/wasm'))).arrayBuffer()
+    await Bun.file(Bun.fileURLToPath(import.meta.resolve('@mdrs/mdrs/language/wasm'))).arrayBuffer()
 );
