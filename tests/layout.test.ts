@@ -251,11 +251,11 @@ describe('playground shell', () => {
         return { host, separator, columns, value, key };
     }
 
-    test('the separator is a soft line with a grip that both brighten when used', () => {
+    test('the separator is a muted line with a grip that both strengthen when used', () => {
         const { separator } = shell();
-        expect(separator.className).toContain('text-line');
+        expect(separator.className).toContain(' text-fg-muted ');
         for (const state of ['hover:', 'focus-visible:', 'data-dragging:'])
-            expect(separator.className).toContain(`${state}text-fg-muted`);
+            expect(separator.className).toContain(`${state}text-fg `);
         expect(separator.className).toContain('focus-visible:ring-focus-ring');
         const [line, grip] = separator.children;
         expect(line.className).toContain('bg-current');
