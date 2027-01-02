@@ -34,7 +34,7 @@ export default defineConfig({
 | --- | --- | --- | --- | --- |
 | `name` | `string` | | Required. The key in `docs.lock.json` and in `--source name=path` | `'mdrs'` |
 | `repo` | `string` | | Required. `owner/name` on GitHub | `'farhnkrnapratma/mdrs'` |
-| `ref` | `string` | `'main'` | Branch, tag or full commit to lock | `'v0.1.0-alpha.20270102.2'` |
+| `ref` | `string` | `'main'` | Branch, tag or full commit to lock | `'v0.1.0-alpha.20270102.3'` |
 | `dir` | `string` | `'docs'` | Folder in the repository that holds the pages | `'documentation'` |
 | `mount` | `string` | `'/docs'` | Address of the folder on the site | `'/mdrs'` |
 | `editBranch` | `string` | `'develop'` | Branch the **Edit on GitHub** link opens | `'main'` |

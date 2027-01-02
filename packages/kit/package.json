@@ -1,6 +1,6 @@
 {
     "name": "@docvelte/kit",
-    "version": "0.1.0-alpha.20270102.2",
+    "version": "0.1.0-alpha.20270102.3",
     "description": "Build documentation sites from MDRS and Markdown docs kept in product repositories",
     "license": "MIT OR Apache-2.0",
     "repository": {

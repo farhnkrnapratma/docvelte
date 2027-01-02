@@ -4,6 +4,8 @@ All notable changes are listed here, newest first. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [0.1.0-alpha.20270102.3] - 2027-01-02
+
 ### Added
 
 - `ThemeSettings` takes an optional `appearance` (`auto`, `light` or `dark`): what a reader sees until they pick a mode. `ThemeHead` publishes it for `theme-init.js`.
@@ -55,6 +57,7 @@ The first release of docvelte: the packages behind the pelers, up2down and MDRS 
 - `docvelte`, the docs site generator: `docvelte dev`, `build` and `preview` build a three-column site (navigation, article, table of contents) from `docs.config.ts`, with pages pinned to commits in `docs.lock.json` (`docvelte lock --update`). A build stops on a broken link, a link to a missing heading, a missing asset or a page without a title. It is not published to npm yet.
 - Documentation for installing the packages, rendering MDRS, the editor, playgrounds, theming, accessibility, the site config and command line, and deploying a site from any CI.
 
-[Unreleased]: https://github.com/farhnkrnapratma/docvelte/compare/v0.1.0-alpha.20270102.2...develop
+[Unreleased]: https://github.com/farhnkrnapratma/docvelte/compare/v0.1.0-alpha.20270102.3...develop
+[0.1.0-alpha.20270102.3]: https://github.com/farhnkrnapratma/docvelte/compare/v0.1.0-alpha.20270102.2...v0.1.0-alpha.20270102.3
 [0.1.0-alpha.20270102.2]: https://github.com/farhnkrnapratma/docvelte/compare/v0.1.0-alpha.20270102.1...v0.1.0-alpha.20270102.2
 [0.1.0-alpha.20270102.1]: https://github.com/farhnkrnapratma/docvelte/releases/tag/v0.1.0-alpha.20270102.1
