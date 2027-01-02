@@ -1,6 +1,6 @@
 {
     "name": "@docvelte/editor",
-    "version": "0.1.0-alpha.20270102.1",
+    "version": "0.1.0-alpha.20270102.2",
     "description": "A Svelte editor for MDRS with syntax highlighting, language-server diagnostics, a formatting toolbar and a live preview.",
     "license": "MIT OR Apache-2.0",
     "author": "Farhan Kurnia Pratama",
@@ -26,15 +26,18 @@
     },
     "files": ["src"],
     "dependencies": {
-        "@docvelte/docvelte": "workspace:^",
         "@lucide/svelte": "^1.94.0",
-        "@mdrs/mdrs": "^0.1.0-alpha.20270102.1",
+        "@mdrs/mdrs": "^0.1.0-alpha.20270102.2",
         "highlight.js": "^11.13.0",
         "katex": "^0.19.1"
     },
     "peerDependencies": {
+        "@docvelte/docvelte": "workspace:^",
         "@sveltejs/kit": "^3.5.3",
         "svelte": "^5.63.0"
+    },
+    "devDependencies": {
+        "@docvelte/docvelte": "workspace:^"
     },
     "publishConfig": {
         "access": "public"

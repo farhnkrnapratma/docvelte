@@ -20,3 +20,10 @@ export {
 } from './codeBlocks';
 export { codeBlockPrefsStore } from './codeBlockPrefsStore.svelte';
 export { mermaidLanguage } from './mermaidHighlight';
+export {
+    loadMdrsSanitizer,
+    mdrsSanitizerReady,
+    mdrsSanitizerFailed,
+    sanitizeMdrsHtml
+} from './sanitizer.svelte';
+export { loadMdrsEngine } from './engine';

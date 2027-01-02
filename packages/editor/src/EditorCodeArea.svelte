@@ -7,22 +7,27 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 <script lang="ts">
     import { tick } from 'svelte';
     import { cn } from '@docvelte/docvelte/ui/utils/cn.ts';
+    import { toastStore } from '@docvelte/docvelte/ui/stores/toastStore.svelte.ts';
     import { splitHighlightedHtmlLines } from '@docvelte/docvelte/dom/codeBlocks.ts';
     import { highlightCode } from './highlight';
     import { hoverAt, suggestionsAt, type Suggestion } from './language';
     import EditorAssist from './EditorAssist.svelte';
     import EditorGutter from './EditorGutter.svelte';
     import EditorLines from './EditorLines.svelte';
+    import EditorContextMenu from './EditorContextMenu.svelte';
+    import { EditHistory } from './history.svelte';
+    import type { EditorMenuGroup } from './menu';
     import type { EditorPreferences } from './preferences.svelte';
     import type { ProblemSeverity } from './problems';
     import {
         continueBlock,
         cursorPosition,
-        insertIndent,
         offsetAt,
         placeBlock,
         placeDefine,
         literalFence,
+        replaceRange,
+        shiftLines,
         toggleLinePrefix,
         wrapSelection,
         type CursorPosition,
@@ -40,6 +45,8 @@ SPDX-License-Identifier: MIT OR Apache-2.0
         minHeight: string;
         cursor: CursorPosition;
         problemLines: Map<number, ProblemSeverity>;
+        history?: EditHistory;
+        contextMenu?: () => EditorMenuGroup[];
         onblur?: () => void;
     }
 
@@ -54,6 +61,8 @@ SPDX-License-Identifier: MIT OR Apache-2.0
         minHeight,
         cursor = $bindable(),
         problemLines,
+        history = new EditHistory(),
+        contextMenu,
         onblur
     }: Props = $props();
 
@@ -74,6 +83,14 @@ SPDX-License-Identifier: MIT OR Apache-2.0
     let info = $state('');
     let scroll = $state({ top: 0, left: 0 });
     let infoTimer: ReturnType<typeof setTimeout> | undefined;
+    let menu = $state<{ x: number; y: number } | null>(null);
+    let known = value;
+
+    $effect.pre(() => {
+        if (value === known) return;
+        known = value;
+        if (value !== textarea?.value) history.clear();
+    });
 
     const TRIGGERS = new Set([':', '$', '{', '.']);
     const assistId = $props.id();
@@ -170,7 +187,21 @@ SPDX-License-Identifier: MIT OR Apache-2.0
         explain();
     }
 
+    function snapshot(): TextEdit {
+        return {
+            value: value || '',
+            selectionStart: textarea?.selectionStart ?? 0,
+            selectionEnd: textarea?.selectionEnd ?? 0
+        };
+    }
+
     function applyEdit(edit: TextEdit, focus = false) {
+        history.record(snapshot());
+        show(edit, focus);
+    }
+
+    function show(edit: TextEdit, focus: boolean) {
+        known = edit.value;
         value = edit.value;
         tick().then(() => {
             if (!textarea) return;
@@ -231,6 +262,72 @@ SPDX-License-Identifier: MIT OR Apache-2.0
         textarea?.focus();
     }
 
+    export function undo() {
+        const previous = history.undo(snapshot());
+        if (previous) show(previous, true);
+    }
+
+    export function redo() {
+        const next = history.redo(snapshot());
+        if (next) show(next, true);
+    }
+
+    async function copySelection(cut: boolean) {
+        if (!textarea) return;
+        const { selectionStart, selectionEnd } = textarea;
+        const text = (value || '').substring(selectionStart, selectionEnd);
+        if (!text) return;
+        try {
+            await navigator.clipboard.writeText(text);
+        } catch {
+            toastStore.error('The browser blocked clipboard access. Use the keyboard shortcut.');
+            return;
+        }
+        if (cut) applyEdit(replaceRange(value || '', selectionStart, selectionEnd, ''), true);
+        else textarea.focus({ preventScroll: true });
+    }
+
+    export function cut() {
+        void copySelection(true);
+    }
+
+    export function copy() {
+        void copySelection(false);
+    }
+
+    export function hasSelection() {
+        return Boolean(textarea && textarea.selectionStart !== textarea.selectionEnd);
+    }
+
+    export async function paste() {
+        if (!textarea) return;
+        let text: string;
+        try {
+            text = await navigator.clipboard.readText();
+        } catch {
+            toastStore.error('The browser blocked clipboard access. Use the keyboard shortcut.');
+            return;
+        }
+        applyEdit(replaceRange(value || '', textarea.selectionStart, textarea.selectionEnd, text), true);
+    }
+
+    export function selectAll() {
+        textarea?.focus({ preventScroll: true });
+        textarea?.select();
+        updateCursor();
+    }
+
+    function openMenu(event: MouseEvent) {
+        if (event.shiftKey || !textarea || !contextMenu) return;
+        event.preventDefault();
+        menu = { x: event.clientX, y: event.clientY };
+    }
+
+    function closeMenu() {
+        menu = null;
+        textarea?.focus({ preventScroll: true });
+    }
+
     export function goTo(position: CursorPosition) {
         if (!textarea) return;
         const offset = offsetAt(value || '', position);
@@ -245,15 +342,21 @@ SPDX-License-Identifier: MIT OR Apache-2.0
     function handleKeyDown(event: KeyboardEvent) {
         if (readonly || handleAssistKey(event)) return;
         const target = event.currentTarget as HTMLTextAreaElement;
-        if (event.key === 'Tab' && !event.shiftKey) {
+        if (event.key === 'Tab' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+            const { selectionStart, selectionEnd } = target;
+            const multiline = (value || '').substring(selectionStart, selectionEnd).includes('\n');
+            if (event.shiftKey && !multiline) return;
             event.preventDefault();
             applyEdit(
-                insertIndent(
-                    value || '',
-                    target.selectionStart,
-                    target.selectionEnd,
-                    preferences.indent
-                )
+                multiline ?
+                    shiftLines(
+                        value || '',
+                        selectionStart,
+                        selectionEnd,
+                        preferences.indent,
+                        event.shiftKey
+                    )
+                :   replaceRange(value || '', selectionStart, selectionEnd, preferences.indent)
             );
             return;
         }
@@ -270,6 +373,19 @@ SPDX-License-Identifier: MIT OR Apache-2.0
             event.preventDefault();
             applyEdit(edit);
         }
+    }
+
+    function handleBeforeInput(event: InputEvent) {
+        if (event.inputType === 'historyUndo' || event.inputType === 'historyRedo') {
+            event.preventDefault();
+            if (event.inputType === 'historyUndo') undo();
+            else redo();
+            return;
+        }
+        const typing =
+            (event.inputType === 'insertText' && !/\s/.test(event.data ?? ''))
+            || event.inputType.startsWith('deleteContent');
+        history.record(snapshot(), typing ? event.inputType : '');
     }
 
     function handleInput(event: Event) {
@@ -300,7 +416,10 @@ SPDX-License-Identifier: MIT OR Apache-2.0
         {placeholder}
         bind:value
         onscroll={syncScroll}
+        onbeforeinput={handleBeforeInput}
         oninput={handleInput}
+        onpointerdown={() => history.breakMerge()}
+        oncontextmenu={openMenu}
         onclick={updateCursor}
         onkeyup={updateCursor}
         onfocus={updateCursor}
@@ -375,4 +494,13 @@ SPDX-License-Identifier: MIT OR Apache-2.0
             )}
         </div>
     </div>
+{/if}
+
+{#if menu && textarea}
+    <EditorContextMenu
+        x={menu.x}
+        y={menu.y}
+        source={textarea}
+        groups={contextMenu?.() ?? []}
+        onclose={closeMenu} />
 {/if}

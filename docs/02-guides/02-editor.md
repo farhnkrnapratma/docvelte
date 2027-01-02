@@ -12,7 +12,7 @@ This guide adds an editor to a page: `MarkdownEditor` for writing MDRS with a li
 ## Prerequisites
 
 - An app set up as in [Install the packages](../01-getting-started/01-install.md).
-- `@docvelte/editor` installed: `bun add @docvelte/editor`. `MarkdownEditor` also needs `@mdrs/mdrs` for its preview.
+- `@docvelte/editor` installed next to its peer `@docvelte/docvelte`: `bun add @docvelte/editor @docvelte/docvelte`. `MarkdownEditor` also needs `@mdrs/mdrs` for its preview.
 - `'wasm-unsafe-eval'` in your [content security policy](01-rendering-mdrs.md#run-under-a-content-security-policy), for the MDRS language features.
 
 ## 1. Import the styles
