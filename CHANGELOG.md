@@ -10,6 +10,7 @@ All notable changes are listed here, newest first. The format follows [Keep a Ch
 
 ### Fixed
 
+- `EditorCodeArea` no longer throws when `cursor` or `problemLines` is not given.
 - The language badge on code blocks in tabs uses muted text at full strength, which reaches 4.5:1 in every color scheme.
 
 ## [0.1.0-alpha.20270102.2] - 2027-01-02

@@ -43,8 +43,8 @@ SPDX-License-Identifier: MIT OR Apache-2.0
         theme: 'light' | 'dark';
         placeholder: string;
         minHeight: string;
-        cursor: CursorPosition;
-        problemLines: Map<number, ProblemSeverity>;
+        cursor?: CursorPosition;
+        problemLines?: Map<number, ProblemSeverity>;
         history?: EditHistory;
         contextMenu?: () => EditorMenuGroup[];
         onblur?: () => void;
@@ -59,8 +59,8 @@ SPDX-License-Identifier: MIT OR Apache-2.0
         theme,
         placeholder,
         minHeight,
-        cursor = $bindable(),
-        problemLines,
+        cursor = $bindable({ line: 1, column: 1 }),
+        problemLines = new Map(),
         history = new EditHistory(),
         contextMenu,
         onblur

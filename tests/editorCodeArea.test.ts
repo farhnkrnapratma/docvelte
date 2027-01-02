@@ -1,0 +1,43 @@
+// SPDX-FileCopyrightText: 2026 Farhan Kurnia Pratama
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
+import { afterEach, expect, test } from 'bun:test';
+import { flushSync, mount, unmount } from 'svelte';
+import { EditorPreferences } from '../packages/editor/src/preferences.svelte.ts';
+
+const load = async (name: string) =>
+    ((await import(`../packages/editor/src/${name}.svelte`)) as { default: never }).default;
+const EditorCodeArea = await load('EditorCodeArea');
+
+const mounted: object[] = [];
+
+afterEach(() => {
+    for (const instance of mounted.splice(0)) void unmount(instance);
+    document.body.innerHTML = '';
+    localStorage.clear();
+});
+
+function render(component: never, props: Record<string, unknown>) {
+    const target = document.createElement('div');
+    document.body.append(target);
+    mounted.push(mount(component, { target, props: props as never }));
+    flushSync();
+    return target.querySelector('textarea')!;
+}
+
+const area = {
+    value: 'one\ntwo',
+    language: 'text',
+    preferences: new EditorPreferences(),
+    theme: 'light',
+    placeholder: '',
+    minHeight: '10rem'
+};
+
+test('the code area works without a cursor or problem lines', () => {
+    const textarea = render(EditorCodeArea, area);
+    expect(textarea.value).toBe('one\ntwo');
+    expect(textarea.id).toEndWith('-input');
+    expect(document.querySelector('.editor-line-number-active')?.textContent?.trim()).toBe('1');
+});
