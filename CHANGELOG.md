@@ -4,6 +4,10 @@ All notable changes are listed here, newest first. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Changed
+
+- The `PlaygroundShell` divider is a soft line in the border color with a grip in its middle. The line and the grip turn darker, or lighter in dark mode, on hover, keyboard focus and while dragging, and keyboard focus also shows a ring.
+
 ## [0.1.0-alpha.20270102.2] - 2027-01-02
 
 ### Added
