@@ -12,7 +12,7 @@
     };
     const root = document.documentElement;
     const ownerAppearance = document
-        .querySelector('meta[name="idstead-appearance"]')
+        .querySelector('meta[name="docvelte-appearance"]')
         ?.getAttribute('content');
     const theme = read('theme') || ownerAppearance || 'auto';
     const dark =

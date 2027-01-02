@@ -33,7 +33,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
         name="idstead-schemes"
         content="{settings.light} {settings.dark}" />
     {#if settings.appearance}
-        <meta name="idstead-appearance" content={settings.appearance} />
+        <meta name="docvelte-appearance" content={settings.appearance} />
     {/if}
     <meta
         name="theme-color"

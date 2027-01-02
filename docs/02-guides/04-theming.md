@@ -25,7 +25,9 @@ Without `settings`, the site uses `one-light` and `one-dark`. The built-in schem
 
 Set `appearance` to `'light'`, `'dark'` or `'auto'` to choose what a reader sees before picking a mode; without it, the site follows the system. A reader's choice is stored only once they pick one, and it then wins over `appearance`.
 
-`theme-init.js` reads the reader's choice, or `appearance` when there is none, before the first paint, so the page does not flash. See [Install the packages](../01-getting-started/01-install.md#3-add-the-html-shell-and-the-theme-scripts).
+`theme-init.js` reads the reader's choice, or `appearance` when there is none, before the first paint, so the page does not flash.
+
+An app that keeps its theme settings elsewhere, such as in its own database, passes them to `ThemeHead` as they are: `settings.light` and `settings.dark` pick the default schemes, `settings.custom` adds schemes, and `settings.appearance` sets the default mode. Everything that draws with the theme, including Mermaid diagrams and the `theme-color` meta tag, reads it from `themeStore`, so there is no separate scheme catalog to register. See [Install the packages](../01-getting-started/01-install.md#3-add-the-html-shell-and-the-theme-scripts).
 
 ## 2. Add your own scheme
 

@@ -54,7 +54,7 @@ afterEach(() => {
     }
     document.body.innerHTML = '';
     for (const node of document.head.querySelectorAll(
-        'meta[name="idstead-schemes"], meta[name="idstead-appearance"], style'
+        'meta[name="idstead-schemes"], meta[name="docvelte-appearance"], style'
     ))
         node.remove();
     globalThis.fetch = realFetch;
@@ -173,14 +173,14 @@ describe('ThemeHead', () => {
         ).toBe('github custom-ink');
         expect(document.head.innerHTML).toContain("[data-scheme='custom-ink']{--base00:#2e3440;");
         expect(themeStore.settings).toEqual(custom);
-        expect(document.head.querySelector('meta[name="idstead-appearance"]')).toBeNull();
+        expect(document.head.querySelector('meta[name="docvelte-appearance"]')).toBeNull();
     });
 
     test('publishes the owner appearance for the early theme script', async () => {
         mountInto(ThemeHead, { settings: { ...custom, appearance: 'dark' } });
         await settle();
         expect(
-            document.head.querySelector('meta[name="idstead-appearance"]')?.getAttribute('content')
+            document.head.querySelector('meta[name="docvelte-appearance"]')?.getAttribute('content')
         ).toBe('dark');
     });
 });
@@ -192,7 +192,7 @@ describe('theme-init.js', () => {
     );
     const run = (appearance?: string) => {
         document.head.innerHTML = appearance
-            ? `<meta name="idstead-appearance" content="${appearance}">`
+            ? `<meta name="docvelte-appearance" content="${appearance}">`
             : '';
         document.documentElement.className = '';
         new Function(source)();
