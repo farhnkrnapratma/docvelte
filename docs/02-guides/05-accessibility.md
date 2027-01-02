@@ -26,7 +26,7 @@ Call `a11yStore.init()` once on mount, as in [Install the packages](../01-gettin
 - `SkipLink` is the first focusable element and jumps to `#main`.
 - `SiteHeader`, `DocsLayout` and `TableOfContents` are labeled landmarks, and the current page link has `aria-current="page"`.
 - Menus, dropdowns and tooltips work with the keyboard.
-- The playground divider is a focusable separator that moves with the arrow keys.
+- The playground divider is a focusable separator that moves with the arrow keys. Its line and grip reach at least 3:1 against the page in every color scheme.
 - The editors label their textarea. Problems are listed behind the Problems button in the status bar, whose accessible name gives the count, and choosing one moves to it. New problems are not announced to screen readers.
 
 ## Keep your pages accessible

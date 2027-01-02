@@ -237,7 +237,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
             aria-valuenow={Math.round(split * 100)}
             aria-valuetext="{Math.round(split * 100)}% {sourceLabel}, {100 - Math.round(split * 100)}% {outputLabel}"
             data-dragging={dragging || undefined}
-            class="relative z-10 hidden cursor-col-resize bg-canvas text-line transition-colors hover:text-fg-muted focus-visible:text-fg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-inset data-dragging:text-fg-muted md:col-start-2 md:row-span-2 md:row-start-1 md:block"
+            class="relative z-10 hidden cursor-col-resize bg-canvas text-fg-muted transition-colors hover:text-fg focus-visible:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-inset data-dragging:text-fg md:col-start-2 md:row-span-2 md:row-start-1 md:block"
             onkeydown={onKeydown}
             ondblclick={() => set(0.5)}
             onpointerdown={onPointerDown}

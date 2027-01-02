@@ -13,7 +13,7 @@ All notable changes are listed here, newest first. The format follows [Keep a Ch
 ### Changed
 
 - `themeStore` stores the reader's mode only when they pick one, not on the first visit. Without `appearance`, a new reader still sees `auto`.
-- The `PlaygroundShell` divider is a soft line in the border color with a grip in its middle. The line and the grip turn darker, or lighter in dark mode, on hover, keyboard focus and while dragging, and keyboard focus also shows a ring.
+- The `PlaygroundShell` divider is a muted line with a grip in its middle, both in `fg-muted`, which reaches at least 3:1 against the page in every color scheme (WCAG 1.4.11). On hover, keyboard focus and while dragging both turn to `fg`, and keyboard focus also shows a ring.
 
 ### Fixed
 
