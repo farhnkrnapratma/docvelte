@@ -4,6 +4,25 @@ All notable changes are listed here, newest first. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Added
+
+- `MdrsHtml` takes `sanitize`, off by default, to sanitize HTML again in the browser with the `@mdrs/mdrs` sanitizer. It shows nothing until `loadMdrsSanitizer()` has loaded the sanitizer and nothing if loading fails, never the raw HTML. `@docvelte/docvelte/dom` also exports `sanitizeMdrsHtml`, `mdrsSanitizerReady`, `mdrsSanitizerFailed` and `loadMdrsEngine`.
+- `MarkdownEditor` takes `menu` for a menu bar with keyboard shortcuts and `contextMenu` for editor actions on right-click. Both are off by default.
+- `@docvelte/editor` exports `EditHistory`, `replaceRange` and `shiftLines`.
+
+### Changed
+
+- Mermaid diagrams are drawn again when the color scheme changes, not only when the page switches between light and dark.
+- With a selection over several lines, Tab indents those lines and Shift+Tab outdents them. Shift+Tab without such a selection still moves the focus out of the editor.
+- The editor status bar shows the MDRS mark in place of the Markdown icon.
+- `@docvelte/docvelte` is a peer dependency of `@docvelte/editor`, so an app loads one copy of its stores. Install it next to the editor.
+
+### Fixed
+
+- Undo and redo work in both editors after toolbar edits, Tab and completions, not only after typing.
+- The editors update their code colors when the color scheme changes within light or dark mode.
+- `enhanceMarkdownContent` no longer throws without a `document` when `isDark` is not given.
+
 ## [0.1.0-alpha.20270102.1] - 2027-01-02
 
 The first release of docvelte: the packages behind the pelers, up2down and MDRS documentation sites, and a generator that builds a static docs site from the `docs/` folder of Git repositories. The packages ship Svelte 5 and TypeScript source for SvelteKit or Vite projects.
