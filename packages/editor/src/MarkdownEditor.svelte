@@ -34,6 +34,12 @@ SPDX-License-Identifier: MIT OR Apache-2.0
     import { languageState, loadLanguage } from './languageState.svelte';
     import { outline as documentOutline, type OutlineEntry } from './language';
 
+    async function renderWithEngine(markdown: string): Promise<string> {
+        const engine = await import('@mdrs/mdrs/lazy');
+        await engine.load();
+        return engine.renderMarkdown(markdown);
+    }
+
     interface Props {
         value?: string;
         id?: string;
@@ -43,7 +49,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
         stickyTopClass?: string;
         stickyBottomClass?: string;
         class?: string;
-        render: (markdown: string) => Promise<string> | string;
+        render?: (markdown: string) => Promise<string> | string;
         onblur?: () => void;
         onImageUpload?: (file: File) => Promise<string | null>;
         onVideoUpload?: (file: File) => Promise<string | null>;
@@ -61,7 +67,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
         stickyTopClass = 'top-0',
         stickyBottomClass = 'bottom-0',
         class: className = '',
-        render,
+        render = renderWithEngine,
         onblur,
         onImageUpload,
         onVideoUpload,

@@ -51,3 +51,17 @@ test('the textarea id can be set on every editor', () => {
     );
     expect(render(CodeEditor, { id: 'code', language: 'ts', label: 'Code' }).id).toBe('code');
 });
+
+test('MarkdownEditor previews with the MDRS engine when no render is given', async () => {
+    const textarea = render(MarkdownEditor, { value: 'A **rich** page' });
+    expect(textarea).not.toBeNull();
+    const preview = [...document.querySelectorAll<HTMLButtonElement>('[role="tab"]')].find(
+        tab => tab.textContent?.trim() === 'Preview'
+    );
+    preview?.click();
+    for (let round = 0; round < 200 && !document.querySelector('strong'); round++) {
+        flushSync();
+        await new Promise(resolve => setTimeout(resolve, 10));
+    }
+    expect(document.querySelector('strong')?.textContent).toBe('rich');
+});

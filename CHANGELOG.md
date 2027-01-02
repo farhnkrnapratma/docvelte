@@ -8,6 +8,7 @@ All notable changes are listed here, newest first. The format follows [Keep a Ch
 
 - `ThemeSettings` takes an optional `appearance` (`auto`, `light` or `dark`): what a reader sees until they pick a mode. `ThemeHead` publishes it for `theme-init.js`.
 - `MarkdownEditor`, `CodeEditor` and `EditorCodeArea` take `id` for the textarea.
+- `MarkdownEditor` no longer needs `render`: without it, the preview uses `renderMarkdown` from `@mdrs/mdrs/lazy`, loaded on first use.
 
 ### Changed
 

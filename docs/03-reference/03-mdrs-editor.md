@@ -16,7 +16,7 @@ The MDRS editor and a code editor for any language. [The editor guide](../02-gui
 | --- | --- | --- | --- |
 | `value` | `string` | `''` | Bindable. The document |
 | `id` | `string` | generated | `id` of the textarea |
-| `render` | `(markdown) => string \| Promise<string>` | | Required. Turns the document into HTML for the Preview tab |
+| `render` | `(markdown) => string \| Promise<string>` | `renderMarkdown` from `@mdrs/mdrs/lazy` | Turns the document into HTML for the Preview tab. The default loads the engine on first use |
 | `autosaveKey` | `string` | | Saves drafts to `localStorage` under this key |
 | `placeholder` | `string` | `'Write your markdown content here...'` | |
 | `minHeight` | `string` | `'400px'` | CSS height of the writing area |
