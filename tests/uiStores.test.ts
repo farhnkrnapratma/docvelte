@@ -9,6 +9,7 @@ const { A11Y_TOGGLES, a11yStore } = await import(
     '../packages/docvelte/src/ui/stores/a11yStore.svelte.ts'
 );
 const { themeStore } = await import('../packages/docvelte/src/ui/stores/themeStore.svelte.ts');
+const { THEME_DEFAULT } = await import('../packages/docvelte/src/ui/colorSchemes.ts');
 
 interface FakeList {
     media: string;
@@ -187,6 +188,41 @@ describe('themeStore', () => {
             new window.StorageEvent('storage', { key: 'other', newValue: 'dark' })
         );
         stopAuto?.();
+        themeStore.apply('auto');
+    });
+
+    test('a new visitor sees auto and nothing is stored until they choose', () => {
+        themeStore.configure(THEME_DEFAULT);
+        const stop = themeStore.init();
+        expect(themeStore.current).toBe('auto');
+        expect(localStorage.getItem('theme')).toBeNull();
+        stop?.();
+    });
+
+    test('follows the owner appearance until the visitor chooses', () => {
+        themeStore.configure({ ...THEME_DEFAULT, appearance: 'dark' });
+        const stop = themeStore.init();
+        expect(themeStore.current).toBe('dark');
+        expect(themeStore.isDark).toBe(true);
+        themeStore.configure({ ...THEME_DEFAULT, appearance: 'light' });
+        expect(themeStore.current).toBe('light');
+        expect(localStorage.getItem('theme')).toBeNull();
+
+        themeStore.apply('dark');
+        expect(localStorage.getItem('theme')).toBe('dark');
+        themeStore.configure({ ...THEME_DEFAULT, appearance: 'light' });
+        expect(themeStore.current).toBe('dark');
+
+        const storage = (newValue: string | null) =>
+            window.dispatchEvent(new window.StorageEvent('storage', { key: 'theme', newValue }));
+        storage(null);
+        expect(themeStore.current).toBe('light');
+        storage('auto');
+        expect(themeStore.current).toBe('auto');
+        storage('bogus');
+        expect(themeStore.current).toBe('light');
+        stop?.();
+        themeStore.configure(THEME_DEFAULT);
         themeStore.apply('auto');
     });
 

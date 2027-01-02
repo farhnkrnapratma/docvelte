@@ -6,7 +6,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
 <script lang="ts">
     import type { Snippet } from 'svelte';
-    import { SlidersHorizontal } from '@lucide/svelte';
+    import { GripVertical, SlidersHorizontal } from '@lucide/svelte';
     import Button from '../components/Button.svelte';
     import Dropdown from '../components/Dropdown.svelte';
     import AccessibilitySelect from '../components/filter/AccessibilitySelect.svelte';
@@ -55,6 +55,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
     let view = $state<'source' | 'output'>('source');
     let columns = $state<HTMLElement | null>(null);
     let drag: { pointer: number; x: number; split: number; width: number } | undefined;
+    let dragging = $state(false);
 
     function read() {
         try {
@@ -96,6 +97,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
             split,
             width: columns.getBoundingClientRect().width
         };
+        dragging = true;
     }
 
     function onPointerMove(event: PointerEvent) {
@@ -105,6 +107,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
     function onPointerEnd() {
         drag = undefined;
+        dragging = false;
     }
 
     function onTabKeydown(event: KeyboardEvent) {
@@ -233,13 +236,20 @@ SPDX-License-Identifier: MIT OR Apache-2.0
             aria-valuemax={80}
             aria-valuenow={Math.round(split * 100)}
             aria-valuetext="{Math.round(split * 100)}% {sourceLabel}, {100 - Math.round(split * 100)}% {outputLabel}"
-            class="relative hidden cursor-col-resize md:col-start-2 md:row-span-2 md:row-start-1 bg-canvas transition-colors after:absolute after:inset-y-0 after:left-1/2 after:w-px after:-translate-x-1/2 after:bg-line-strong hover:after:w-0.5 hover:after:bg-accent focus-visible:after:w-0.5 focus-visible:after:bg-accent focus-visible:outline-none md:block"
+            data-dragging={dragging || undefined}
+            class="relative z-10 hidden cursor-col-resize bg-canvas text-line transition-colors hover:text-fg-muted focus-visible:text-fg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-inset data-dragging:text-fg-muted md:col-start-2 md:row-span-2 md:row-start-1 md:block"
             onkeydown={onKeydown}
             ondblclick={() => set(0.5)}
             onpointerdown={onPointerDown}
             onpointermove={onPointerMove}
             onpointerup={onPointerEnd}
             onpointercancel={onPointerEnd}>
+            <span aria-hidden="true" class="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-current"></span>
+            <span
+                aria-hidden="true"
+                class="absolute top-1/2 left-1/2 flex -translate-1/2 items-center justify-center rounded-sm bg-canvas py-0.5">
+                <GripVertical class="size-4" />
+            </span>
         </div>
         <div
             id="{id}-output"

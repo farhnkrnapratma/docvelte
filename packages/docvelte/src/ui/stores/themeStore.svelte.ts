@@ -20,8 +20,8 @@ const SCHEME_KEYS: Record<SchemeMode, string> = {
     dark: 'idstead_scheme_dark'
 };
 
-function asTheme(value: string | null): Theme {
-    return value === 'light' || value === 'dark' ? value : 'auto';
+function asTheme(value: string | null): Theme | null {
+    return value === 'auto' || value === 'light' || value === 'dark' ? value : null;
 }
 
 function read(key: string): string | null {
@@ -46,6 +46,7 @@ function createThemeStore() {
     let isDark = $state(false);
     let settings = $state.raw<ThemeSettings>(THEME_DEFAULT);
     let picks = $state<Record<SchemeMode, string | null>>({ light: null, dark: null });
+    let chosen: Theme | null = null;
 
     const catalog = $derived(schemeCatalog(settings.custom));
 
@@ -75,12 +76,19 @@ function createThemeStore() {
         picks = { light: read(SCHEME_KEYS.light), dark: read(SCHEME_KEYS.dark) };
     }
 
-    function apply(newTheme: Theme) {
-        theme = newTheme;
+    function show(next: Theme) {
+        theme = next;
         if (!browser) return;
-        write(MODE_KEY, newTheme);
-        isDark = checkIsDark(newTheme);
+        isDark = checkIsDark(next);
         paint();
+    }
+
+    const fallback = (): Theme => chosen ?? settings.appearance ?? 'auto';
+
+    function apply(newTheme: Theme) {
+        chosen = newTheme;
+        if (browser) write(MODE_KEY, newTheme);
+        show(newTheme);
     }
 
     function setScheme(id: string) {
@@ -101,13 +109,15 @@ function createThemeStore() {
 
     function configure(next: ThemeSettings) {
         settings = next;
-        paint();
+        if (chosen) paint();
+        else show(fallback());
     }
 
     function init() {
         if (!browser) return;
         readPicks();
-        apply(asTheme(read(MODE_KEY)));
+        chosen = asTheme(read(MODE_KEY));
+        show(fallback());
 
         const media = window.matchMedia('(prefers-color-scheme: dark)');
         const onMedia = () => {
@@ -117,8 +127,10 @@ function createThemeStore() {
             }
         };
         const onStorage = (e: StorageEvent) => {
-            if (e.key === MODE_KEY) apply(asTheme(e.newValue));
-            else if (e.key === SCHEME_KEYS.light || e.key === SCHEME_KEYS.dark) {
+            if (e.key === MODE_KEY) {
+                chosen = asTheme(e.newValue);
+                show(fallback());
+            } else if (e.key === SCHEME_KEYS.light || e.key === SCHEME_KEYS.dark) {
                 readPicks();
                 paint();
             }

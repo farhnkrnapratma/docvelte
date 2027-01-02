@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
+import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 import { flushSync, mount, tick, unmount } from 'svelte';
 import { findScheme, THEME_DEFAULT } from '../packages/docvelte/src/ui/colorSchemes.ts';
@@ -52,7 +53,9 @@ afterEach(() => {
         } catch {}
     }
     document.body.innerHTML = '';
-    for (const node of document.head.querySelectorAll('meta[name="idstead-schemes"], style'))
+    for (const node of document.head.querySelectorAll(
+        'meta[name="idstead-schemes"], meta[name="docvelte-appearance"], style'
+    ))
         node.remove();
     globalThis.fetch = realFetch;
     themeStore.apply('auto');
@@ -170,5 +173,45 @@ describe('ThemeHead', () => {
         ).toBe('github custom-ink');
         expect(document.head.innerHTML).toContain("[data-scheme='custom-ink']{--base00:#2e3440;");
         expect(themeStore.settings).toEqual(custom);
+        expect(document.head.querySelector('meta[name="docvelte-appearance"]')).toBeNull();
+    });
+
+    test('publishes the owner appearance for the early theme script', async () => {
+        mountInto(ThemeHead, { settings: { ...custom, appearance: 'dark' } });
+        await settle();
+        expect(
+            document.head.querySelector('meta[name="docvelte-appearance"]')?.getAttribute('content')
+        ).toBe('dark');
+    });
+});
+
+describe('theme-init.js', () => {
+    const source = readFileSync(
+        new URL('../packages/docvelte/src/ui/static/theme-init.js', import.meta.url),
+        'utf8'
+    );
+    const run = (appearance?: string) => {
+        document.head.innerHTML = appearance
+            ? `<meta name="docvelte-appearance" content="${appearance}">`
+            : '';
+        document.documentElement.className = '';
+        new Function(source)();
+        return document.documentElement.classList.contains('dark');
+    };
+
+    test('uses the owner appearance until the visitor has chosen', () => {
+        const media = window.matchMedia;
+        window.matchMedia = (() => ({ matches: false })) as never;
+        localStorage.clear();
+        try {
+            expect(run()).toBe(false);
+            expect(run('dark')).toBe(true);
+            localStorage.setItem('theme', 'light');
+            expect(run('dark')).toBe(false);
+        } finally {
+            window.matchMedia = media;
+            localStorage.clear();
+            document.head.innerHTML = '';
+        }
     });
 });

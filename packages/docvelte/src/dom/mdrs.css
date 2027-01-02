@@ -926,7 +926,7 @@
     }
 
     .mdrs-code-badge {
-        @apply pointer-events-none absolute top-1.5 right-3.5 z-10 max-w-[60%] truncate font-mono text-[11px] whitespace-nowrap text-fg-muted/70 lowercase select-none;
+        @apply pointer-events-none absolute top-1.5 right-3.5 z-10 max-w-[60%] truncate font-mono text-[11px] whitespace-nowrap text-fg-muted lowercase select-none;
     }
 
     .mdrs-code-body {

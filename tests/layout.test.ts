@@ -251,6 +251,20 @@ describe('playground shell', () => {
         return { host, separator, columns, value, key };
     }
 
+    test('the separator is a soft line with a grip that both brighten when used', () => {
+        const { separator } = shell();
+        expect(separator.className).toContain('text-line');
+        for (const state of ['hover:', 'focus-visible:', 'data-dragging:'])
+            expect(separator.className).toContain(`${state}text-fg-muted`);
+        expect(separator.className).toContain('focus-visible:ring-focus-ring');
+        const [line, grip] = separator.children;
+        expect(line.className).toContain('bg-current');
+        expect(grip.getAttribute('aria-hidden')).toBe('true');
+        expect(grip.querySelector('svg')?.getAttribute('class')).toContain('lucide-grip-vertical');
+        expect(separator.getAttribute('aria-orientation')).toBe('vertical');
+        expect(separator.tabIndex).toBe(0);
+    });
+
     test('resizes with the keyboard, double-click and the pointer, and remembers the split', () => {
         const ui = shell({ status: snippet('<span>ready</span>'), storageKey: 'split' });
         expect(ui.value()).toBe(50);
@@ -279,7 +293,10 @@ describe('playground shell', () => {
         pointer('pointermove', { pointerId: 1, clientX: 600 });
         flushSync();
         expect(ui.value()).toBe(50);
+        expect(ui.separator.hasAttribute('data-dragging')).toBe(false);
         pointer('pointerdown', { button: 0, pointerId: 1, clientX: 500 });
+        flushSync();
+        expect(ui.separator.hasAttribute('data-dragging')).toBe(true);
         pointer('pointermove', { pointerId: 2, clientX: 900 });
         pointer('pointermove', { pointerId: 1, clientX: 600 });
         flushSync();
@@ -287,6 +304,7 @@ describe('playground shell', () => {
         pointer('pointerup', { pointerId: 1 });
         pointer('pointermove', { pointerId: 1, clientX: 900 });
         flushSync();
+        expect(ui.separator.hasAttribute('data-dragging')).toBe(false);
         expect(ui.value()).toBe(60);
         ui.columns.getBoundingClientRect = () => ({ width: 0 }) as DOMRect;
         pointer('pointerdown', { button: 0, pointerId: 3, clientX: 0 });

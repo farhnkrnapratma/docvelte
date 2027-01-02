@@ -4,6 +4,23 @@ All notable changes are listed here, newest first. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Added
+
+- `ThemeSettings` takes an optional `appearance` (`auto`, `light` or `dark`): what a reader sees until they pick a mode. `ThemeHead` publishes it for `theme-init.js`.
+- `MarkdownEditor`, `CodeEditor` and `EditorCodeArea` take `id` for the textarea.
+- `MarkdownEditor` no longer needs `render`: without it, the preview uses `renderMarkdown` from `@mdrs/mdrs/lazy`, loaded on first use.
+
+### Changed
+
+- `themeStore` stores the reader's mode only when they pick one, not on the first visit. Without `appearance`, a new reader still sees `auto`.
+- The `PlaygroundShell` divider is a soft line in the border color with a grip in its middle. The line and the grip turn darker, or lighter in dark mode, on hover, keyboard focus and while dragging, and keyboard focus also shows a ring.
+
+### Fixed
+
+- `shortcutStore` no longer throws when a key event comes from a text-entry target that is not an element.
+- `EditorCodeArea` no longer throws when `cursor` or `problemLines` is not given.
+- The language badge on code blocks in tabs uses muted text at full strength, which reaches 4.5:1 in every color scheme.
+
 ## [0.1.0-alpha.20270102.2] - 2027-01-02
 
 ### Added

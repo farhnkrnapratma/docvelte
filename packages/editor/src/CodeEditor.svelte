@@ -19,6 +19,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
     interface Props {
         value?: string;
+        id?: string;
         language: string;
         label: string;
         readonly?: boolean;
@@ -38,7 +39,8 @@ SPDX-License-Identifier: MIT OR Apache-2.0
         lineNumbers,
         status = true,
         placeholder = '',
-        class: className = ''
+        class: className = '',
+        id
     }: Props = $props();
 
     const preferences = new EditorPreferences();
@@ -88,6 +90,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
     <div class="editor-surface min-h-0 flex-1 overflow-auto font-mono">
         <EditorCodeArea
             bind:this={codeArea}
+            {id}
             bind:value
             bind:cursor
             {language}
