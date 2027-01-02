@@ -6,3 +6,6 @@ export { default as MarkdownEditor } from './MarkdownEditor.svelte';
 export { default as CodeEditor } from './CodeEditor.svelte';
 export { highlightCode } from './highlight';
 export { assetMarkdown, continueBlock, wrapSelection, type TextEdit } from './textEdits';
+export { EditHistory } from './history.svelte';
+export { replaceRange, shiftLines } from './textEdits';
+export type { EditorMenuGroup, EditorMenuItem } from './menu';

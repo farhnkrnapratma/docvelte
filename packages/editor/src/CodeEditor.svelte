@@ -56,6 +56,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
     let outline = $state<OutlineEntry[]>([]);
 
     const theme = $derived<'light' | 'dark'>(themeStore.isDark ? 'dark' : 'light');
+    const scheme = $derived(themeStore.schemeFor(theme).id);
     const lineEnding = $derived<'LF' | 'CRLF'>(value.includes('\r\n') ? 'CRLF' : 'LF');
     const linesWithProblems = $derived(problemLines(problems));
 
@@ -71,13 +72,14 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
     const codeTheme: Attachment<HTMLSpanElement> = probe => {
         const shell = probe.parentElement;
-        const current = theme;
+        const current = scheme;
         if (shell && current) applyCodeThemeVariables(shell, probe);
     };
 </script>
 
 <div
     data-code-theme={theme}
+    data-scheme={scheme}
     class={cn('code-editor editor-shell relative flex min-h-0 flex-1 flex-col', className)}>
     <span
         {@attach codeTheme}

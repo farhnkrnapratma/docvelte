@@ -13,10 +13,34 @@ Browser enhancements for HTML rendered by [`@mdrs/mdrs`](https://github.com/farh
 
 | Prop | Type | Default | |
 | --- | --- | --- | --- |
-| `html` | `string` | | Required. HTML from `@mdrs/mdrs`; inserted without further sanitizing |
+| `html` | `string` | | Required. HTML from `@mdrs/mdrs`; inserted without further sanitizing unless `sanitize` is set |
+| `sanitize` | `boolean` | `false` | Sanitize `html` again in the browser with the `@mdrs/mdrs` sanitizer, for HTML that did not come straight from `@mdrs/mdrs` |
 | `as` | `'div' \| 'span'` | `'div'` | Wrapper element |
 
 Other attributes go on the wrapper.
+
+With `sanitize`, nothing is shown until the sanitizer is loaded, and nothing is shown if it fails to load: the raw HTML is never inserted. Load it once before the content appears:
+
+```ts
+import { loadMdrsSanitizer } from '@docvelte/docvelte/dom';
+await loadMdrsSanitizer();
+```
+
+The sanitizer is WebAssembly. In the browser, `loadMdrsSanitizer()` fetches it from a URL that Vite (or another bundler that handles `new URL(file, import.meta.url)`) emits. When a page with `sanitize` is rendered on the server, load it in `src/hooks.server.ts` with the bytes of `@mdrs/mdrs/sanitize/wasm`:
+
+```ts
+import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { loadMdrsSanitizer } from '@docvelte/docvelte/dom';
+
+const wasm = createRequire(import.meta.url).resolve('@mdrs/mdrs/sanitize/wasm');
+await loadMdrsSanitizer(await readFile(wasm));
+```
+
+- `loadMdrsSanitizer(source?)` loads the sanitizer. It rejects when loading fails, and a later call tries again.
+- `mdrsSanitizerReady()` and `mdrsSanitizerFailed()` report its state; both are reactive.
+- `sanitizeMdrsHtml(html)` returns the sanitized HTML, or `''` before the sanitizer is loaded.
+- `loadMdrsEngine(source?)` loads the `@mdrs/mdrs/lazy` renderer the same way.
 
 ## Enhancing content
 

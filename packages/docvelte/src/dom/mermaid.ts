@@ -8,7 +8,9 @@ import type { ColorScheme } from '../ui/colorSchemes.ts';
 import { themeStore } from '../ui/stores/themeStore.svelte.ts';
 
 let mermaidInstance: typeof import('mermaid').default | null = null;
-let themeObserverInitialized = false;
+const THEME_OBSERVER = Symbol.for('docvelte.mermaidThemeObserver');
+
+type ThemeObserverHost = Document & { [THEME_OBSERVER]?: { rerender: () => void } };
 
 export async function getMermaid(isDark = true) {
     if (!mermaidInstance) {
@@ -90,15 +92,22 @@ export function loadPelers(): Promise<Pelers> {
 
 export function initMermaidThemeObserver() {
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
-    if (themeObserverInitialized) return;
-    themeObserverInitialized = true;
-
-    const observer = new MutationObserver(() => {
+    const rerender = () => {
         const isDark = document.documentElement.classList.contains('dark');
         enhanceMermaidBlocks(document.body, isDark).catch(error =>
             console.error('Could not re-render Mermaid diagrams:', error)
         );
-    });
+    };
+    const host = document as ThemeObserverHost;
+    const existing = host[THEME_OBSERVER];
+    if (existing) {
+        existing.rerender = rerender;
+        return;
+    }
+    const state = { rerender };
+    host[THEME_OBSERVER] = state;
+
+    const observer = new MutationObserver(() => state.rerender());
 
     observer.observe(document.documentElement, {
         attributes: true,
@@ -121,6 +130,10 @@ function themeOf(forceTheme?: boolean | 'dark' | 'light') {
     if (typeof forceTheme === 'boolean') return forceTheme;
     if (typeof forceTheme === 'string') return forceTheme === 'dark';
     return typeof document === 'undefined' || document.documentElement.classList.contains('dark');
+}
+
+function themeKey(isDark: boolean) {
+    return themeStore.schemeFor(isDark ? 'dark' : 'light').id;
 }
 
 function adoptStaticDiagram(block: HTMLElement, displayEl: HTMLElement, rawCode: string) {
@@ -153,7 +166,7 @@ async function drawWithMermaid(block: HTMLElement, id: string, rawCode: string, 
     const { svg } = await mermaid.render(id, rawCode);
     checked(svg, 'mermaid');
     block.setAttribute('data-mdrs-renderer', 'mermaid');
-    block.setAttribute('data-mdrs-theme', isDark ? 'dark' : 'light');
+    block.setAttribute('data-mdrs-theme', themeKey(isDark));
     return svg;
 }
 
@@ -186,7 +199,7 @@ async function enhanceBlock(block: HTMLElement, index: number, isDark: boolean) 
         adoptStaticDiagram(block, displayEl, rawCode);
         return;
     }
-    if (isFresh(block, displayEl, isDark ? 'dark' : 'light')) return;
+    if (isFresh(block, displayEl, themeKey(isDark))) return;
 
     const id = `mdrs-mermaid-svg-${Date.now()}-${index}-${Math.random().toString(36).slice(2, 7)}`;
     try {

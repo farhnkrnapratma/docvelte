@@ -10,6 +10,8 @@ import {
     placeBlock,
     placeDefine,
     insertIndent,
+    replaceRange,
+    shiftLines,
     offsetAt,
     toggleLinePrefix,
     literalFence,
@@ -112,6 +114,38 @@ describe('editor text edits', () => {
             value: 'a    b',
             selectionStart: 5,
             selectionEnd: 5
+        });
+    });
+
+    test('replaceRange puts text over the selection and moves the caret after it', () => {
+        expect(replaceRange('a-b', 1, 2, '++')).toEqual({
+            value: 'a++b',
+            selectionStart: 3,
+            selectionEnd: 3
+        });
+        expect(insertIndent).toBe(replaceRange);
+    });
+
+    test('shiftLines indents every selected line and keeps the selection on them', () => {
+        expect(shiftLines('one\ntwo\nthree', 1, 6, '  ', false)).toEqual({
+            value: '  one\n  two\nthree',
+            selectionStart: 3,
+            selectionEnd: 10
+        });
+        expect(shiftLines('one\ntwo\n', 0, 8, '\t', false).value).toBe('\tone\n\ttwo\n');
+    });
+
+    test('shiftLines outdents by the indent, a tab or the spaces that are there', () => {
+        expect(shiftLines('    one\n  two\nthree', 5, 12, '    ', true)).toEqual({
+            value: 'one\ntwo\nthree',
+            selectionStart: 1,
+            selectionEnd: 6
+        });
+        expect(shiftLines('\tone\n      two', 0, 14, '\t', true).value).toBe('one\n  two');
+        expect(shiftLines('one', 0, 0, '  ', true)).toEqual({
+            value: 'one',
+            selectionStart: 0,
+            selectionEnd: 0
         });
     });
 
