@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes are listed here, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) with pre-releases that carry the day they were tagged (`X.Y.Z-alpha.YYYYMMDD.N`).
+
+## [Unreleased]
+
+## [0.1.0-alpha.20270104.1] - 2027-01-04
+
+The first release of docvelte: the packages behind the pelers, up2down and MDRS documentation sites, and a generator that builds a static docs site from the `docs/` folder of Git repositories. The packages ship Svelte 5 and TypeScript source for SvelteKit or Vite projects.
+
+### Added
+
+- `@docvelte/docvelte`, in two parts. `@docvelte/docvelte/ui`: design tokens, the Atkinson Hyperlegible Next, Lexend, Archivo, Paper Mono and Martian Mono fonts, base16 color schemes with light and dark defaults, theme, accessibility, reading mode and keyboard shortcut stores, and Svelte components: buttons, form fields, dropdowns, tooltips, toasts, a site header and footer, a docs layout with a table of contents, and a playground frame with a resizable split that turns into tabs on small screens.
+  `@docvelte/docvelte/dom`: browser enhancements for HTML rendered by `@mdrs/mdrs`: highlighted code blocks with line numbers, copy, download and wrap controls, tabs, charts, Mermaid diagrams drawn by pelers, and heading anchors. Links to a heading work with or without the `mdrs-` id prefix.
+- `@docvelte/editor`: an MDRS editor with syntax highlighting, a formatting toolbar (including `:::literal` blocks), a live preview, and diagnostics, completion, hover and an outline from `@mdrs/mdrs/language`. `CodeEditor` gives other languages the same editing area, line numbers and status bar.
+- `docvelte`, the docs site generator: `docvelte dev`, `build` and `preview` build a three-column site (navigation, article, table of contents) from `docs.config.ts`, with pages pinned to commits in `docs.lock.json` (`docvelte lock --update`). A build stops on a broken link, a link to a missing heading, a missing asset or a page without a title. It is not published to npm yet.
+- Documentation for installing the packages, rendering MDRS, the editor, playgrounds, theming, accessibility, the site config and command line, and deploying a site from any CI.
+
+[Unreleased]: https://github.com/farhnkrnapratma/docvelte/compare/v0.1.0-alpha.20270104.1...develop
+[0.1.0-alpha.20270104.1]: https://github.com/farhnkrnapratma/docvelte/releases/tag/v0.1.0-alpha.20270104.1

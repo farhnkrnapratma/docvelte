@@ -1,0 +1,36 @@
+{
+    "name": "docvelte",
+    "private": true,
+    "type": "module",
+    "workspaces": ["packages/*"],
+    "packageManager": "bun@1.5.0",
+    "scripts": {
+        "check": "biome check && bun run typecheck",
+        "typecheck": "svelte-check --tsconfig ./tsconfig.json",
+        "test": "bun tooling/coverage.ts --plain",
+        "coverage": "bun tooling/coverage.ts",
+        "lint": "biome lint",
+        "format": "biome format --write",
+        "prepare": "bash tooling/git-hooks/install.sh",
+        "schemes": "bun tooling/colorSchemes.ts"
+    },
+    "devDependencies": {
+        "@biomejs/biome": "2.6.11",
+        "@commitlint/cli": "^21.3.0",
+        "@commitlint/config-conventional": "^21.3.0",
+        "@commitlint/types": "^21.3.0",
+        "@happy-dom/global-registrator": "^21.0.4",
+        "@lucide/svelte": "^1.94.0",
+        "@sveltejs/kit": "^3.5.3",
+        "@types/bun": "1.5.0",
+        "@types/node": "^26.6.12",
+        "fallow": "^3.59.1",
+        "happy-dom": "^21.0.4",
+        "highlight.js": "^11.13.0",
+        "svelte": "^5.63.0",
+        "svelte-check": "^4.8.1",
+        "tailwindcss": "^4.3.5",
+        "typescript": "npm:@typescript/typescript6@^6.0.2",
+        "vite": "^8.4.4"
+    }
+}

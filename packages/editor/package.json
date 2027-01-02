@@ -1,0 +1,42 @@
+{
+    "name": "@docvelte/editor",
+    "version": "0.1.0-alpha.20270104.1",
+    "description": "A Svelte editor for MDRS with syntax highlighting, language-server diagnostics, a formatting toolbar and a live preview.",
+    "license": "MIT OR Apache-2.0",
+    "author": "Farhan Kurnia Pratama",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/farhnkrnapratma/docvelte.git",
+        "directory": "packages/editor"
+    },
+    "homepage": "https://github.com/farhnkrnapratma/docvelte#readme",
+    "bugs": "https://github.com/farhnkrnapratma/docvelte/issues",
+    "type": "module",
+    "sideEffects": ["**/*.css"],
+    "svelte": "./src/index.ts",
+    "exports": {
+        ".": {
+            "types": "./src/index.ts",
+            "svelte": "./src/index.ts",
+            "default": "./src/index.ts"
+        },
+        "./*.svelte": "./src/*.svelte",
+        "./*.ts": "./src/*.ts",
+        "./*.css": "./src/*.css"
+    },
+    "files": ["src"],
+    "dependencies": {
+        "@docvelte/docvelte": "workspace:^",
+        "@lucide/svelte": "^1.94.0",
+        "@mdrs/core": "^0.1.0-alpha.1",
+        "highlight.js": "^11.13.0",
+        "katex": "^0.19.1"
+    },
+    "peerDependencies": {
+        "@sveltejs/kit": "^3.5.3",
+        "svelte": "^5.63.0"
+    },
+    "publishConfig": {
+        "access": "public"
+    }
+}

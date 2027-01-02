@@ -1,0 +1,37 @@
+{
+    "name": "@docvelte/kit",
+    "version": "0.1.0-alpha.20270104.1",
+    "description": "Build documentation sites from MDRS and Markdown docs kept in product repositories",
+    "license": "MIT OR Apache-2.0",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/farhnkrnapratma/docvelte.git",
+        "directory": "packages/kit"
+    },
+    "files": ["src"],
+    "type": "module",
+    "exports": {
+        ".": {
+            "types": "./src/index.ts",
+            "default": "./src/index.ts"
+        }
+    },
+    "dependencies": {
+        "@docvelte/docvelte": "workspace:^",
+        "@mdrs/core": "^0.1.0-alpha.1",
+        "@sveltejs/adapter-static": "^4.0.2",
+        "@sveltejs/kit": "^3.6.0",
+        "@sveltejs/vite-plugin-svelte": "^7.4.0",
+        "@tailwindcss/vite": "^4.3.5",
+        "svelte": "^5.63.0",
+        "tailwindcss": "^4.3.5",
+        "vite": "^8.4.5"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "private": true,
+    "bin": {
+        "docvelte": "./src/cli.ts"
+    }
+}

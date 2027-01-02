@@ -1,0 +1,63 @@
+{
+    "name": "@docvelte/docvelte",
+    "version": "0.1.0-alpha.20270104.1",
+    "description": "Svelte components, design tokens and stores for documentation sites, plus browser enhancements for MDRS HTML: highlighted code blocks, tabs, charts, Mermaid diagrams drawn by pelers, and heading anchors.",
+    "license": "(MIT OR Apache-2.0) AND AGPL-3.0-only",
+    "author": "Farhan Kurnia Pratama",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/farhnkrnapratma/docvelte.git",
+        "directory": "packages/docvelte"
+    },
+    "homepage": "https://github.com/farhnkrnapratma/docvelte#readme",
+    "bugs": "https://github.com/farhnkrnapratma/docvelte/issues",
+    "type": "module",
+    "sideEffects": ["**/*.css"],
+    "svelte": "./src/index.ts",
+    "exports": {
+        ".": {
+            "types": "./src/index.ts",
+            "svelte": "./src/index.ts",
+            "default": "./src/index.ts"
+        },
+        "./ui": {
+            "types": "./src/ui/index.ts",
+            "svelte": "./src/ui/index.ts",
+            "default": "./src/ui/index.ts"
+        },
+        "./dom": {
+            "types": "./src/dom/index.ts",
+            "svelte": "./src/dom/index.ts",
+            "default": "./src/dom/index.ts"
+        },
+        "./ui/*": "./src/ui/*",
+        "./dom/*": "./src/dom/*"
+    },
+    "files": ["src", "!src/**/*.test.ts"],
+    "dependencies": {
+        "@farhnkrnapratma/pelers": "^0.1.0-alpha.1",
+        "@fontsource-variable/archivo": "^5.3.1",
+        "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+        "@fontsource-variable/lexend": "^5.3.1",
+        "@lucide/svelte": "^1.94.0",
+        "@mdrs/core": "^0.1.0-alpha.1",
+        "bootstrap-icons": "^1.13.2",
+        "d3-scale": "^4.0.3",
+        "d3-shape": "^3.2.1",
+        "highlight.js": "^11.13.0",
+        "js-yaml": "^5.6.1",
+        "layerchart": "^2.17.0",
+        "mermaid": "^13.0.0"
+    },
+    "devDependencies": {
+        "@types/d3-scale": "^4.0.9",
+        "@types/d3-shape": "^3.2.0"
+    },
+    "peerDependencies": {
+        "@sveltejs/kit": "^3.5.3",
+        "svelte": "^5.63.0"
+    },
+    "publishConfig": {
+        "access": "public"
+    }
+}
