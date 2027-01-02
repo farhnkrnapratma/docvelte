@@ -36,6 +36,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
     interface Props {
         value?: string;
+        id?: string;
         autosaveKey?: string;
         placeholder?: string;
         minHeight?: string;
@@ -67,7 +68,8 @@ SPDX-License-Identifier: MIT OR Apache-2.0
         onImport,
         importAccept,
         menu = false,
-        contextMenu = false
+        contextMenu = false,
+        id
     }: Props = $props();
 
     const preferences = new EditorPreferences();
@@ -310,6 +312,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
         {#if activeTab === 'editor'}
             <EditorCodeArea
                 bind:this={codeArea}
+                {id}
                 bind:value
                 bind:cursor
                 problemLines={linesWithProblems}

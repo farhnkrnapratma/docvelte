@@ -15,6 +15,7 @@ The MDRS editor and a code editor for any language. [The editor guide](../02-gui
 | Prop | Type | Default | |
 | --- | --- | --- | --- |
 | `value` | `string` | `''` | Bindable. The document |
+| `id` | `string` | generated | `id` of the textarea |
 | `render` | `(markdown) => string \| Promise<string>` | | Required. Turns the document into HTML for the Preview tab |
 | `autosaveKey` | `string` | | Saves drafts to `localStorage` under this key |
 | `placeholder` | `string` | `'Write your markdown content here...'` | |
@@ -33,6 +34,7 @@ The MDRS editor and a code editor for any language. [The editor guide](../02-gui
 | Prop | Type | Default | |
 | --- | --- | --- | --- |
 | `value` | `string` | `''` | Bindable. The code |
+| `id` | `string` | generated | `id` of the textarea |
 | `language` | `string` | | Required. A highlight.js language name, `mdrs` or `mermaid`. Unknown names show plain text |
 | `label` | `string` | | Required. Accessible name |
 | `readonly` | `boolean` | `false` | |

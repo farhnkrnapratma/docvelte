@@ -45,6 +45,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
         minHeight: string;
         cursor?: CursorPosition;
         problemLines?: Map<number, ProblemSeverity>;
+        id?: string;
         history?: EditHistory;
         contextMenu?: () => EditorMenuGroup[];
         onblur?: () => void;
@@ -61,6 +62,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
         minHeight,
         cursor = $bindable({ line: 1, column: 1 }),
         problemLines = new Map(),
+        id,
         history = new EditHistory(),
         contextMenu,
         onblur
@@ -404,7 +406,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 {#snippet input(className: string, paddingLeft?: string)}
     <textarea
         bind:this={textarea}
-        id="{assistId}-input"
+        id={id ?? `${assistId}-input`}
         aria-label={label}
         aria-autocomplete={assisted ? 'list' : undefined}
         {readonly}
