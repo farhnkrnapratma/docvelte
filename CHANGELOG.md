@@ -4,6 +4,25 @@ All notable changes are listed here, newest first. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [0.1.0-alpha.20270102.3] - 2027-01-02
+
+### Added
+
+- `ThemeSettings` takes an optional `appearance` (`auto`, `light` or `dark`): what a reader sees until they pick a mode. `ThemeHead` publishes it for `theme-init.js`.
+- `MarkdownEditor`, `CodeEditor` and `EditorCodeArea` take `id` for the textarea.
+- `MarkdownEditor` no longer needs `render`: without it, the preview uses `renderMarkdown` from `@mdrs/mdrs/lazy`, loaded on first use.
+
+### Changed
+
+- `themeStore` stores the reader's mode only when they pick one, not on the first visit. Without `appearance`, a new reader still sees `auto`.
+- The `PlaygroundShell` divider is a soft line in the border color with a grip in its middle. The line and the grip turn darker, or lighter in dark mode, on hover, keyboard focus and while dragging, and keyboard focus also shows a ring.
+
+### Fixed
+
+- `shortcutStore` no longer throws when a key event comes from a text-entry target that is not an element.
+- `EditorCodeArea` no longer throws when `cursor` or `problemLines` is not given.
+- The language badge on code blocks in tabs uses muted text at full strength, which reaches 4.5:1 in every color scheme.
+
 ## [0.1.0-alpha.20270102.2] - 2027-01-02
 
 ### Added
@@ -38,6 +57,7 @@ The first release of docvelte: the packages behind the pelers, up2down and MDRS 
 - `docvelte`, the docs site generator: `docvelte dev`, `build` and `preview` build a three-column site (navigation, article, table of contents) from `docs.config.ts`, with pages pinned to commits in `docs.lock.json` (`docvelte lock --update`). A build stops on a broken link, a link to a missing heading, a missing asset or a page without a title. It is not published to npm yet.
 - Documentation for installing the packages, rendering MDRS, the editor, playgrounds, theming, accessibility, the site config and command line, and deploying a site from any CI.
 
-[Unreleased]: https://github.com/farhnkrnapratma/docvelte/compare/v0.1.0-alpha.20270102.2...develop
+[Unreleased]: https://github.com/farhnkrnapratma/docvelte/compare/v0.1.0-alpha.20270102.3...develop
+[0.1.0-alpha.20270102.3]: https://github.com/farhnkrnapratma/docvelte/compare/v0.1.0-alpha.20270102.2...v0.1.0-alpha.20270102.3
 [0.1.0-alpha.20270102.2]: https://github.com/farhnkrnapratma/docvelte/compare/v0.1.0-alpha.20270102.1...v0.1.0-alpha.20270102.2
 [0.1.0-alpha.20270102.1]: https://github.com/farhnkrnapratma/docvelte/releases/tag/v0.1.0-alpha.20270102.1

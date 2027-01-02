@@ -154,6 +154,23 @@ describe('shortcutStore entries', () => {
         press('KeyX', { shiftKey: true }, outside);
         expect(clicked).toBe(1);
     });
+
+    test('ignores form scoping for a text-entry target that is not an element', () => {
+        const submit = button('save');
+        add({ combos: ['Shift+X'], label: 'save', scope: 'page', element: submit.element });
+        leader();
+        const event = new window.KeyboardEvent('keydown', {
+            code: 'KeyX',
+            key: 'x',
+            shiftKey: true,
+            bubbles: true,
+            cancelable: true
+        });
+        Object.defineProperty(event, 'target', { value: { isContentEditable: true } });
+        expect(() => window.dispatchEvent(event)).not.toThrow();
+        expect(submit.clicks()).toBe(0);
+        expect(shortcutStore.leaderArmed).toBe(false);
+    });
 });
 
 describe('shortcutStore chord groups', () => {

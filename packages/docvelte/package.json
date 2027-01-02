@@ -1,6 +1,6 @@
 {
     "name": "@docvelte/docvelte",
-    "version": "0.1.0-alpha.20270102.2",
+    "version": "0.1.0-alpha.20270102.3",
     "description": "Svelte components, design tokens and stores for documentation sites, plus browser enhancements for MDRS HTML: highlighted code blocks, tabs, charts, Mermaid diagrams drawn by pelers, and heading anchors.",
     "license": "(MIT OR Apache-2.0) AND AGPL-3.0-only",
     "author": "Farhan Kurnia Pratama",
