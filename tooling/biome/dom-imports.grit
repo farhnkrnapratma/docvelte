@@ -10,5 +10,5 @@ or {
 } as $import where {
     not $import <: r"import\s+type\s[\s\S]*",
     $source <: r"['\"](?:(?:[^'\"]*/)?server/[^'\"]*|\$app/[^'\"]*|@docvelte/editor[^'\"]*)['\"]",
-    register_diagnostic(span=$source, message="@docvelte/docvelte/dom is the browser side of MDRS: it may depend on the ui part, the @mdrs/mdrs highlighter and pelers only.")
+    register_diagnostic(span=$source, message="@docvelte/docvelte/dom is the browser side of MDRS: it may depend on the ui part, the @mdrs/mdrs highlighter, sanitizer and renderer, and pelers only.")
 }
