@@ -171,14 +171,19 @@ jobs:
             - run:
                   name: Publish the packages to npm
                   command: |
+                      echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > ~/.npmrc
+                      # bun refuses to publish a pre-release as "latest" without an explicit tag.
+                      tag=latest
+                      case "$CIRCLE_TAG" in *-*) tag=alpha ;; esac
                       for dir in packages/docvelte packages/editor; do
                           name=$(node -p "require('./$dir/package.json').name")
                           version=$(node -p "require('./$dir/package.json').version")
                           if npm view "$name@$version" version >/dev/null 2>&1; then
                               echo "$name@$version is already published"
                           else
-                              (cd "$dir" && NPM_CONFIG_TOKEN="$NPM_TOKEN" bun publish --access public)
+                              (cd "$dir" && NPM_CONFIG_TOKEN="$NPM_TOKEN" bun publish --access public --tag "$tag")
                           fi
+                          npm dist-tag add "$name@$version" latest
                       done
 
     github-release:
