@@ -5,7 +5,7 @@ A playground is a full-screen page with source on one side and output on the oth
 ## Prerequisites
 
 - An app set up as in [Install the packages](../01-getting-started/01-install.md), with `@docvelte/editor` from [Add an editor](02-editor.md).
-- A renderer that turns the source into output. The example uses [pelers](https://pelers.fkp.my.id) (`bun add @farhnkrnapratma/pelers`), which renders Mermaid to SVG.
+- A renderer that turns the source into output. The example uses [pelers](https://pelers.fkp.my.id) (`bun add @pelers/pelers`), which renders Mermaid to SVG.
 
 ## What the shell provides
 
@@ -25,13 +25,13 @@ This is a trimmed version of the pelers playground, which renders Mermaid to SVG
     import CodeEditor from '@docvelte/editor/CodeEditor.svelte';
     import { onMount } from 'svelte';
 
-    type Pelers = typeof import('@farhnkrnapratma/pelers/lazy');
+    type Pelers = typeof import('@pelers/pelers/lazy');
 
     let pelers = $state<Pelers>();
     let code = $state('flowchart LR\n    A --> B');
 
     onMount(() => {
-        import('@farhnkrnapratma/pelers/lazy').then(async lib => {
+        import('@pelers/pelers/lazy').then(async lib => {
             await lib.load();
             pelers = lib;
         });
@@ -63,7 +63,7 @@ This is a trimmed version of the pelers playground, which renders Mermaid to SVG
 </PlaygroundShell>
 ```
 
-The output region is focusable so keyboard users can scroll it. Only put SVG or HTML from a renderer you trust into `{@html}`; pelers and `@mdrs/core` sanitize their output.
+The output region is focusable so keyboard users can scroll it. Only put SVG or HTML from a renderer you trust into `{@html}`; pelers and `@mdrs/mdrs` sanitize their output.
 
 Other snippets: `options` fills the Options menu, `actions` goes in the header, and `sourceActions` and `outputActions` go in each pane's header, for buttons such as copy, download and share. The [docs-ui reference](../03-reference/01-docs-ui.md#playgroundshell) lists every prop.
 

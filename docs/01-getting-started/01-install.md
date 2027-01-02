@@ -33,12 +33,12 @@ EOF
 Then add the packages. The first line is what the site uses at run time; the second is the build tooling:
 
 ```sh
-bun add @docvelte/docvelte @mdrs/core
+bun add @docvelte/docvelte @mdrs/mdrs
 bun add -d @sveltejs/kit @sveltejs/vite-plugin-svelte @sveltejs/adapter-static @tailwindcss/vite tailwindcss svelte vite
 ```
 
 - `@docvelte/docvelte/ui` brings the fonts, color schemes and components.
-- `@mdrs/core` turns MDRS into HTML.
+- `@mdrs/mdrs` turns MDRS into HTML.
 - `@docvelte/docvelte/dom` enhances that HTML in the browser: code highlighting, tabs, charts and diagrams.
 
 ## 2. Configure Vite
@@ -187,7 +187,7 @@ MDRS is Markdown with extras, such as this note.
 Render it at build time in `src/routes/+page.server.ts`. Because it is a server file, the renderer runs only during the build, and the browser receives finished HTML:
 
 ```ts
-import { prepareMarkdownPage } from '@mdrs/core';
+import { prepareMarkdownPage } from '@mdrs/mdrs';
 import source from './guide.mdrs?raw';
 
 export function load() {

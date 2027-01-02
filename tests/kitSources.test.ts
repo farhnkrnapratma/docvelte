@@ -14,7 +14,7 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { prepareMarkdownPage } from '@mdrs/core';
+import { prepareMarkdownPage } from '@mdrs/mdrs';
 import { buildNav, loadDocs } from '../packages/kit/src/index.ts';
 import { checkoutSource } from '../packages/kit/src/checkout.ts';
 import { resolveSource } from '../packages/kit/src/config.ts';

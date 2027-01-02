@@ -12,7 +12,7 @@ let pelersMode: 'ok' | 'unsupported' | 'syntax' | 'unsafe' = 'ok';
 let mermaidSvg: string | null = null;
 const pelersRenders: { code: string; idPrefix?: string }[] = [];
 
-mock.module('@farhnkrnapratma/pelers/lazy', () => ({
+mock.module('@pelers/pelers/lazy', () => ({
     renderAsync: async (code: string, options: { idPrefix?: string }) => {
         pelersRenders.push({ code, idPrefix: options.idPrefix });
         if (pelersMode === 'unsupported') {

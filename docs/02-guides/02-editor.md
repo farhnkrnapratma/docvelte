@@ -12,7 +12,7 @@ This guide adds an editor to a page: `MarkdownEditor` for writing MDRS with a li
 ## Prerequisites
 
 - An app set up as in [Install the packages](../01-getting-started/01-install.md).
-- `@docvelte/editor` installed: `bun add @docvelte/editor`. `MarkdownEditor` also needs `@mdrs/core` for its preview.
+- `@docvelte/editor` installed: `bun add @docvelte/editor`. `MarkdownEditor` also needs `@mdrs/mdrs` for its preview.
 - `'wasm-unsafe-eval'` in your [content security policy](01-rendering-mdrs.md#run-under-a-content-security-policy), for the MDRS language features.
 
 ## 1. Import the styles
@@ -26,12 +26,12 @@ Import the stylesheet once, in your global CSS:
 
 ## 2. Add MarkdownEditor
 
-The editor needs a `render` function for its preview. Use `@mdrs/core/lazy` so the renderer loads only when someone opens the editor:
+The editor needs a `render` function for its preview. Use `@mdrs/mdrs/lazy` so the renderer loads only when someone opens the editor:
 
 ```svelte
 <script lang="ts">
     import { MarkdownEditor } from '@docvelte/editor';
-    import { load, prepareMarkdownPage } from '@mdrs/core/lazy';
+    import { load, prepareMarkdownPage } from '@mdrs/mdrs/lazy';
 
     let value = $state('# Hello');
 

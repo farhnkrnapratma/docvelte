@@ -41,10 +41,10 @@ afterEach(() => {
 });
 
 const tabs = [
-    { label: 'npm', code: 'npm install @mdrs/core' },
+    { label: 'npm', code: 'npm install @mdrs/mdrs' },
     {
         label: 'bun',
-        code: 'bun add @mdrs/core',
+        code: 'bun add @mdrs/mdrs',
         copyLabel: 'Command',
         downloadUrl: '/install.sh',
         downloadLabel: 'Download the script'
@@ -74,20 +74,20 @@ function render(props: Record<string, unknown>) {
 
 test('tabs switch on click and with the arrow, Home and End keys', () => {
     const ui = render({ command: true, class: 'extra' });
-    expect(ui.code()).toBe('npm install @mdrs/core');
+    expect(ui.code()).toBe('npm install @mdrs/mdrs');
     expect(ui.target.querySelector('.mdrs-code-prompt')?.textContent).toBe('$');
     ui.tab(1).click();
     flushSync();
-    expect(ui.code()).toBe('bun add @mdrs/core');
+    expect(ui.code()).toBe('bun add @mdrs/mdrs');
     ui.key('ArrowRight');
     expect(ui.code()).toBe('cargo add mdrs');
     expect(document.activeElement).toBe(ui.tab(2));
     ui.key('ArrowRight');
-    expect(ui.code()).toBe('npm install @mdrs/core');
+    expect(ui.code()).toBe('npm install @mdrs/mdrs');
     ui.key('ArrowLeft');
     expect(ui.code()).toBe('cargo add mdrs');
     ui.key('Home');
-    expect(ui.code()).toBe('npm install @mdrs/core');
+    expect(ui.code()).toBe('npm install @mdrs/mdrs');
     ui.key('End');
     expect(ui.code()).toBe('cargo add mdrs');
     ui.key('x');
@@ -103,11 +103,11 @@ test('synced tab groups follow each other and the stored choice', async () => {
     expect(first.code()).toBe('cargo add mdrs');
     first.tab(1).click();
     flushSync();
-    expect(second.code()).toBe('bun add @mdrs/core');
+    expect(second.code()).toBe('bun add @mdrs/mdrs');
     setTabPreference('installer', 'pip');
     setTabPreference('other', 'npm');
     flushSync();
-    expect(second.code()).toBe('bun add @mdrs/core');
+    expect(second.code()).toBe('bun add @mdrs/mdrs');
     await tick();
 });
 
@@ -119,7 +119,7 @@ test('copies the current code and offers its download', async () => {
     copy().click();
     await new Promise(resolve => setTimeout(resolve, 0));
     flushSync();
-    expect(written).toEqual(['npm install @mdrs/core']);
+    expect(written).toEqual(['npm install @mdrs/mdrs']);
     expect(copy().querySelector('.text-fg-accent')).not.toBeNull();
     copy().click();
     await new Promise(resolve => setTimeout(resolve, 1600));

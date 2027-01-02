@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-import { analyze } from '@mdrs/core/language';
+import { analyze } from '@mdrs/mdrs/language';
 import { languageState } from './languageState.svelte';
 
 export type ProblemSeverity = 'error' | 'warning';

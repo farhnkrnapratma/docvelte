@@ -63,7 +63,7 @@ docs/README.md: 02-guides/09-missing.md does not exist
 
 | Error | Cause | Fix |
 | --- | --- | --- |
-| `Refused to compile or instantiate WebAssembly module` in the console | The content security policy blocks WebAssembly, which `@mdrs/core/lazy`, pelers and the editor's MDRS features need | Add `'wasm-unsafe-eval'` to `script-src` |
+| `Refused to compile or instantiate WebAssembly module` in the console | The content security policy blocks WebAssembly, which `@mdrs/mdrs/lazy`, pelers and the editor's MDRS features need | Add `'wasm-unsafe-eval'` to `script-src` |
 | `Unknown file extension ".svelte"` while prerendering | A docvelte package is not in your `package.json` dependencies, so the Svelte plugin does not compile it | `bun add` the package |
 | `... is not a function` for an icon, or another error from a Svelte package during server rendering | Vite pre-bundled a docvelte package as plain JavaScript | Keep `@docvelte/docvelte/ui`, `@docvelte/docvelte/dom` and `@docvelte/editor` in `optimizeDeps.exclude` |
 | Components have no styles | Tailwind did not scan the packages | Add the `@source` lines from [Install the packages](../01-getting-started/01-install.md#4-import-the-styles) |
