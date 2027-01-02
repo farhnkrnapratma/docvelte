@@ -55,13 +55,16 @@
       "name": "@docvelte/editor",
       "version": "0.1.0-alpha.20270102.1",
       "dependencies": {
-        "@docvelte/docvelte": "workspace:^",
         "@lucide/svelte": "^1.94.0",
         "@mdrs/mdrs": "^0.1.0-alpha.20270102.1",
         "highlight.js": "^11.13.0",
         "katex": "^0.19.1",
       },
+      "devDependencies": {
+        "@docvelte/docvelte": "workspace:^",
+      },
       "peerDependencies": {
+        "@docvelte/docvelte": "workspace:^",
         "@sveltejs/kit": "^3.5.3",
         "svelte": "^5.63.0",
       },
