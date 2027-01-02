@@ -169,7 +169,8 @@ function matchEntry(key: string): ShortcutEntry | undefined {
     return pool.find(isVisible) ?? pool[0];
 }
 
-function matchEntryInForm(key: string, target: Element): ShortcutEntry | undefined {
+function matchEntryInForm(key: string, target: EventTarget | null): ShortcutEntry | undefined {
+    if (!(target instanceof Element)) return undefined;
     const form = target.closest('form') ?? target.closest('[data-shortcut-scope]');
     if (!form) return undefined;
     return [...entries.values()].find(
@@ -203,7 +204,7 @@ function handleKeydown(e: KeyboardEvent) {
         hasGroupMembers: groupHasMembers,
         hasEntryFor: key => Boolean(matchEntry(key)),
         hasScopedEntryFor: key => activeScope !== 'page' && matchEntry(key)?.scope === activeScope,
-        hasEntryInForm: (key, target) => Boolean(matchEntryInForm(key, target as Element)),
+        hasEntryInForm: (key, target) => Boolean(matchEntryInForm(key, target)),
         modalActive,
         hasCommandFor: key => commands.has(key)
     });
@@ -236,7 +237,7 @@ function handleKeydown(e: KeyboardEvent) {
             disarm();
             if (!action.key) return;
             const match = action.inForm
-                ? matchEntryInForm(action.key, e.target as Element)
+                ? matchEntryInForm(action.key, e.target)
                 : matchEntry(action.key);
             if (match) trigger(match);
             return;
