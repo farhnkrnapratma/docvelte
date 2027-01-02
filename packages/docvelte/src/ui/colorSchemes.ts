@@ -36,7 +36,11 @@ export interface ColorScheme {
     palette: Base16Palette;
 }
 
+export const APPEARANCES = ['auto', 'light', 'dark'] as const;
+export type Appearance = (typeof APPEARANCES)[number];
+
 export interface ThemeSettings {
+    appearance?: Appearance;
     light: string;
     dark: string;
     custom: ColorScheme[];
@@ -160,7 +164,11 @@ export function parseThemeSettings(input: unknown): ThemeSettings {
             throw new ThemeSettingsError(mode, `Choose a ${mode} theme.`);
         return scheme.id;
     };
-    return { light: choice('light'), dark: choice('dark'), custom };
+    const settings: ThemeSettings = { light: choice('light'), dark: choice('dark'), custom };
+    if (value.appearance === undefined) return settings;
+    if (!APPEARANCES.includes(value.appearance as Appearance))
+        throw new ThemeSettingsError('appearance', 'Choose auto, light or dark.');
+    return { appearance: value.appearance as Appearance, ...settings };
 }
 
 export function storedThemeSettings(value: unknown): ThemeSettings {

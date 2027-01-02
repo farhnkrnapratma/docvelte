@@ -166,6 +166,11 @@ describe('theme settings', () => {
         expect(parsed.custom[0].palette.base05).toBe('#abcdef');
         expect(schemeCatalog(parsed.custom).at(-1)?.id).toBe(night.id);
         expect(storedThemeSettings(parsed)).toEqual(parsed);
+        expect('appearance' in parsed).toBe(false);
+        expect(
+            parseThemeSettings({ appearance: 'dark', light: 'github', dark: 'github-dark' })
+                .appearance
+        ).toBe('dark');
     });
 
     test('reject invalid settings with the failing field', () => {
@@ -205,7 +210,8 @@ describe('theme settings', () => {
                 },
                 'custom.0.palette.base00'
             ],
-            [{ light: 'github', dark: 'github-dark', custom: [night, night] }, 'custom.1.name']
+            [{ light: 'github', dark: 'github-dark', custom: [night, night] }, 'custom.1.name'],
+            [{ appearance: 'dim', light: 'github', dark: 'github-dark' }, 'appearance']
         ];
         for (const [input, field] of cases) {
             let error: unknown;

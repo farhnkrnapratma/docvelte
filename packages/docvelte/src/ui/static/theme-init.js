@@ -11,7 +11,10 @@
         }
     };
     const root = document.documentElement;
-    const theme = read('theme') || 'auto';
+    const ownerAppearance = document
+        .querySelector('meta[name="idstead-appearance"]')
+        ?.getAttribute('content');
+    const theme = read('theme') || ownerAppearance || 'auto';
     const dark =
         theme === 'dark' ||
         (theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);

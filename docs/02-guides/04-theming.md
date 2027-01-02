@@ -23,7 +23,9 @@ Without `settings`, the site uses `one-light` and `one-dark`. The built-in schem
 - **Light:** `github`, `one-light`, `ayu-light`, `gruvbox-light`, `material-lighter`, `papercolor-light`, `rose-pine-dawn`, `solarized-light`, `tokyo-night-light`, `tomorrow`
 - **Dark:** `github-dark`, `github-dark-dimmed`, `one-dark`, `ayu-dark`, `ayu-mirage`, `dracula`, `gruvbox-dark`, `gruvbox-dark-hard`, `material`, `material-palenight`, `monokai`, `nord`, `rose-pine`, `rose-pine-moon`, `solarized-dark`, `tokyo-night-dark`, `tomorrow-night`
 
-`theme-init.js` reads the reader's choice before the first paint, so the page does not flash. See [Install the packages](../01-getting-started/01-install.md#3-add-the-html-shell-and-the-theme-scripts).
+Set `appearance` to `'light'`, `'dark'` or `'auto'` to choose what a reader sees before picking a mode; without it, the site follows the system. A reader's choice is stored only once they pick one, and it then wins over `appearance`.
+
+`theme-init.js` reads the reader's choice, or `appearance` when there is none, before the first paint, so the page does not flash. See [Install the packages](../01-getting-started/01-install.md#3-add-the-html-shell-and-the-theme-scripts).
 
 ## 2. Add your own scheme
 

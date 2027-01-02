@@ -6,10 +6,12 @@ All notable changes are listed here, newest first. The format follows [Keep a Ch
 
 ### Added
 
+- `ThemeSettings` takes an optional `appearance` (`auto`, `light` or `dark`): what a reader sees until they pick a mode. `ThemeHead` publishes it for `theme-init.js`.
 - `MarkdownEditor`, `CodeEditor` and `EditorCodeArea` take `id` for the textarea.
 
 ### Changed
 
+- `themeStore` stores the reader's mode only when they pick one, not on the first visit. Without `appearance`, a new reader still sees `auto`.
 - The `PlaygroundShell` divider is a soft line in the border color with a grip in its middle. The line and the grip turn darker, or lighter in dark mode, on hover, keyboard focus and while dragging, and keyboard focus also shows a ring.
 
 ### Fixed
