@@ -27,7 +27,7 @@
     "files": ["src"],
     "dependencies": {
         "@lucide/svelte": "^1.94.0",
-        "@mdrs/mdrs": "^0.1.0-alpha.20270102.1",
+        "@mdrs/mdrs": "^0.1.0-alpha.20270102.2",
         "highlight.js": "^11.13.0",
         "katex": "^0.19.1"
     },
