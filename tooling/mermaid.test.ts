@@ -45,6 +45,7 @@ mock.module('mermaid', () => ({
 const { enhanceMermaidBlocks, getMermaid, initMermaidThemeObserver, loadPelers } = await import(
     '../packages/docvelte/src/dom/mermaid.ts'
 );
+const { themeStore } = await import('../packages/docvelte/src/ui/stores/themeStore.svelte.ts');
 
 const flush = () => new Promise(resolve => setTimeout(resolve, 0));
 const fire = (node: Element | Window, type: string) =>
@@ -181,7 +182,7 @@ describe('enhanceMermaidBlocks with the mermaid fallback', () => {
         const first = block('graph TD\n A-->B');
         await enhanceMermaidBlocks();
         expect(renders.length).toBe(1);
-        expect(first.getAttribute('data-mdrs-theme')).toBe('light');
+        expect(first.getAttribute('data-mdrs-theme')).toBe('one-light');
         expect(first.querySelector('svg')?.classList.contains('mdrs-mermaid-svg')).toBe(true);
         expect(first.querySelectorAll('.mdrs-mermaid-toolbar').length).toBe(1);
 
@@ -190,17 +191,41 @@ describe('enhanceMermaidBlocks with the mermaid fallback', () => {
 
         await enhanceMermaidBlocks(document.body, true);
         expect(renders.length).toBe(2);
-        expect(first.getAttribute('data-mdrs-theme')).toBe('dark');
+        expect(first.getAttribute('data-mdrs-theme')).toBe('one-dark');
         expect(first.querySelectorAll('.mdrs-mermaid-toolbar').length).toBe(1);
 
         await enhanceMermaidBlocks(document.body, 'light');
-        expect(first.getAttribute('data-mdrs-theme')).toBe('light');
+        expect(first.getAttribute('data-mdrs-theme')).toBe('one-light');
         await enhanceMermaidBlocks(document.body, 'dark');
-        expect(first.getAttribute('data-mdrs-theme')).toBe('dark');
+        expect(first.getAttribute('data-mdrs-theme')).toBe('one-dark');
         document.documentElement.classList.add('dark');
         first.removeAttribute('data-mdrs-theme');
         await enhanceMermaidBlocks();
-        expect(first.getAttribute('data-mdrs-theme')).toBe('dark');
+        expect(first.getAttribute('data-mdrs-theme')).toBe('one-dark');
+    });
+
+    test('re-renders when the scheme changes within the same mode', async () => {
+        const drawn = block('graph TD\n A-->B');
+        themeStore.apply('dark');
+        try {
+            await flush();
+            await flush();
+            await enhanceMermaidBlocks();
+            const drawnOnce = renders.length;
+            await enhanceMermaidBlocks();
+            expect(renders.length).toBe(drawnOnce);
+            expect(drawn.getAttribute('data-mdrs-theme')).toBe('one-dark');
+            themeStore.setScheme('github-dark');
+            await flush();
+            await flush();
+            expect(renders.length).toBe(drawnOnce + 1);
+            expect(drawn.getAttribute('data-mdrs-theme')).toBe('github-dark');
+            await enhanceMermaidBlocks();
+            expect(renders.length).toBe(drawnOnce + 1);
+        } finally {
+            themeStore.resetSchemes();
+            themeStore.apply('auto');
+        }
     });
 
     test('ignores incomplete blocks and empty sources', async () => {
@@ -253,7 +278,7 @@ describe('enhanceMermaidBlocks with the mermaid fallback', () => {
         await flush();
         await flush();
         expect(renders.length).toBeGreaterThan(before);
-        expect(watched.getAttribute('data-mdrs-theme')).toBe('dark');
+        expect(watched.getAttribute('data-mdrs-theme')).toBe('one-dark');
     });
 
     test('reports failures while re-rendering after a theme change', async () => {
