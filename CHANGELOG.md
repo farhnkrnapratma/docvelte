@@ -8,6 +8,10 @@ All notable changes are listed here, newest first. The format follows [Keep a Ch
 
 - The `PlaygroundShell` divider is a soft line in the border color with a grip in its middle. The line and the grip turn darker, or lighter in dark mode, on hover, keyboard focus and while dragging, and keyboard focus also shows a ring.
 
+### Fixed
+
+- The language badge on code blocks in tabs uses muted text at full strength, which reaches 4.5:1 in every color scheme.
+
 ## [0.1.0-alpha.20270102.2] - 2027-01-02
 
 ### Added
