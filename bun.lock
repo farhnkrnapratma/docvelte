@@ -26,7 +26,7 @@
     },
     "packages/docvelte": {
       "name": "@docvelte/docvelte",
-      "version": "0.1.0-alpha.20270102.1",
+      "version": "0.1.0-alpha.20270102.2",
       "dependencies": {
         "@fontsource-variable/archivo": "^5.3.1",
         "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
@@ -53,7 +53,7 @@
     },
     "packages/editor": {
       "name": "@docvelte/editor",
-      "version": "0.1.0-alpha.20270102.1",
+      "version": "0.1.0-alpha.20270102.2",
       "dependencies": {
         "@lucide/svelte": "^1.94.0",
         "@mdrs/mdrs": "^0.1.0-alpha.20270102.2",
@@ -71,7 +71,7 @@
     },
     "packages/kit": {
       "name": "@docvelte/kit",
-      "version": "0.1.0-alpha.20270102.1",
+      "version": "0.1.0-alpha.20270102.2",
       "bin": {
         "docvelte": "./src/cli.ts",
       },
